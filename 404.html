@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Exception voulue aux liens relatifs : GitHub Pages sert cette page pour toute adresse
+       inexistante, à n'importe quelle profondeur (/2026/09/article.html…). <base href="/">
+       fait partir tous les liens relatifs (style, menu, footer) de la racine du site.
+       Pour la même raison, le lien d'évitement vise 404.html#contenu et non #contenu. -->
+  <base href="/">
+  <title>Page introuvable - FabLab Lannion</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="image/logo/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="image/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fonts.css">
+  <script src="navbar.js" defer></script>
+</head>
+<body>
+
+<a href="404.html#contenu" class="lien-evitement">Aller au contenu</a>
+
+<nav-bar></nav-bar>
+
+<main id="contenu" class="page-texte">
+  <div class="page-texte__inner">
+
+    <h1>Page introuvable</h1>
+
+    <section class="bloc-texte" aria-labelledby="titre-nouveau-site">
+      <h2 id="titre-nouveau-site">Le site du FabLab a changé</h2>
+      <p>Le site a été entièrement refait en décembre 2026 : l'adresse que vous avez suivie correspond peut-être à une page de l'ancien site, qui n'existe plus.</p>
+      <ul>
+        <li><a href="index.html">Accueil : ce que vous pouvez faire au FabLab</a></li>
+        <li><a href="index.html#infos">Horaires et accès</a></li>
+        <li><a href="actualites.html">Actualités : le programme du mois</a></li>
+        <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+      </ul>
+    </section>
+
+    <section class="bloc-texte" aria-labelledby="titre-archives">
+      <h2 id="titre-archives">Les articles de l'ancien site</h2>
+      <p>Les articles publiés de 2012 à 2026 (comptes rendus, programmes mensuels, projets) sont conservés sur GitHub : <a href="https://github.com/FablabLannion/FablabLannion.github.io/tree/master/_posts" target="_blank" rel="noopener noreferrer" class="lien-externe">archives des articles de l'ancien site<span class="sr-only"> (GitHub, nouvel onglet)</span></a>.</p>
+    </section>
+
+  </div>
+</main>
+
+<!-- FOOTER : copie de modeles/footer.html (modèle), à reporter sur toutes les pages (grep -L 'class="footer"' *.html) -->
+<footer class="footer">
+  <div class="footer-bandeau">
+
+    <div class="footer-bloc footer-bloc--accent">
+      <h2 class="footer-titre">FabLab Lannion</h2>
+      <p>Espace collaboratif de fabrication, de médiation numérique et technique, de création et d'innovation.</p>
+      <p class="footer-statut">Association d'intérêt général</p>
+      <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion/formulaires/1" target="_blank" rel="noopener noreferrer" class="footer-don lien-externe">Faire un don<span class="sr-only"> sur HelloAsso (nouvel onglet)</span></a>
+    </div>
+
+    <nav class="footer-bloc footer-bloc--pages" aria-labelledby="footer-titre-nav">
+      <h2 id="footer-titre-nav" class="footer-titre">Pages du site</h2>
+      <ul class="footer-liste">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="actualites.html">Actualités</a></li>
+        <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="partenaires.html">Partenaires</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-bloc footer-bloc--web">
+      <h2 class="footer-titre">En ligne</h2>
+      <ul class="footer-liste">
+        <li><a href="contacts.html#framateam" class="lien-reseau lien-reseau--discussion">Discutons ! (Framateam)</a></li>
+        <li><a href="https://github.com/FablabLannion" target="_blank" rel="noopener noreferrer" class="lien-externe lien-reseau lien-reseau--github">Le FabLab sur GitHub<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://www.instagram.com/fablablannion" target="_blank" rel="noopener noreferrer" class="lien-externe lien-reseau lien-reseau--instagram"><span class="sr-only">Le FabLab sur </span>Instagram<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://www.facebook.com/fablablannion" target="_blank" rel="noopener noreferrer" class="lien-externe lien-reseau lien-reseau--facebook"><span class="sr-only">Le FabLab sur </span>Facebook<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://fr.linkedin.com/company/fablab-de-lannion" target="_blank" rel="noopener noreferrer" class="lien-externe lien-reseau lien-reseau--linkedin"><span class="sr-only">Le FabLab sur </span>LinkedIn<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://www.tiktok.com/@fablablannion" target="_blank" rel="noopener noreferrer" class="lien-externe lien-reseau lien-reseau--tiktok"><span class="sr-only">Le FabLab sur </span>TikTok<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://x.com/fablablannion" target="_blank" rel="noopener noreferrer" class="lien-externe lien-reseau lien-reseau--x"><span class="sr-only">Le FabLab sur </span>X (ex-Twitter)<span class="sr-only"> (nouvel onglet)</span></a></li>
+      </ul>
+    </div>
+
+    <div class="footer-bloc footer-bloc--contact">
+      <h2 class="footer-titre">Contact</h2>
+      <address>
+        6 rue du 73ème Territorial<br>22300 Lannion
+      </address>
+      <ul class="footer-liste">
+        <li><a href="tel:+33767892694">07 67 89 26 94</a></li>
+        <li><a href="mailto:contact@fablab-lannion.org">contact@fablab-lannion.org</a></li>
+        <li><a href="https://www.openstreetmap.org/?mlat=48.7286341&amp;mlon=-3.4629923#map=17/48.7286341/-3.4629923" target="_blank" rel="noopener noreferrer" class="lien-externe">Voir sur la carte (OpenStreetMap)<span class="sr-only"> (nouvel onglet)</span></a></li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="footer-bas">
+    <p>© 2026 FabLab Lannion</p>
+    <nav aria-label="Informations légales">
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales et données personnelles</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

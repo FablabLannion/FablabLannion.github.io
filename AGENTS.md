@@ -30,6 +30,7 @@ Le document a trois parties :
 - **Publication automatique** : chaque `push` sur la branche `main` publie le site sur GitHub Pages ([.github/workflows/static.yml](.github/workflows/static.yml)). Rien ne doit être poussé sur `main` sans avoir été vérifié en local.
 - **Liens et chemins relatifs** (`tarifs.html`, `image/…`), jamais `/tarifs.html` ni l'adresse complète du site : le site doit marcher aussi bien sous son domaine que dans un sous-dossier.
   - Exceptions voulues, où l'adresse complète `https://www.fablab-lannion.org/…` est obligatoire : `<link rel="canonical">` de chaque page et les liens de `llms.txt` (ils désignent l'adresse officielle de la page, pas un chemin de navigation).
+  - Exception voulue dans `404.html` : `<base href="/">` dans le `<head>`, et lien d'évitement vers `404.html#contenu` au lieu de `#contenu`. GitHub Pages sert cette page pour toute adresse inexistante, à n'importe quelle profondeur (`/2015/03/article.html`…) : sans `<base>`, les liens relatifs (style, menu, footer) partiraient de ce faux dossier et ne se chargeraient pas ; avec `<base>`, un `#contenu` seul renverrait vers l'accueil. Ne pas recopier ce `<base>` dans une autre page.
 - **JavaScript sans bibliothèque externe** (pas de CDN, pas de framework). Le contenu important (textes, horaires, footer) est écrit dans le HTML pour rester lisible sans JavaScript et par les moteurs de recherche.
   - Exception voulue : le menu est construit par `navbar.js` (un seul fichier à modifier pour toutes les pages). Sans JavaScript, les liens du footer, écrits dans le HTML, permettent quand même de naviguer : garder dans le footer les liens vers toutes les pages du menu.
 - **Tout le dépôt est publié** : le workflow met en ligne tous les fichiers suivis par git (`AGENTS.md`, `CLAUDE.md`, `modeles/` compris). N'écrire dans le dépôt, commentaires compris, aucune information privée (coordonnées personnelles, mots de passe, notes internes).
@@ -48,6 +49,8 @@ Le document a trois parties :
 | `ateliers.css` | Cartes et pages des ateliers : `index.html` (« Nos ateliers »), `club-3d.html`, `club-robotique.html` |
 | `planning-data.json` | Données du planning du mois, lues par `index.html` (semaine) et `actualites.html` (mois) (voir « Planning du mois ») |
 | `image/` | Images du site (WebP ou SVG), et affiches des clubs en PDF (`image/affiches/`, à ne pas déplacer : leurs liens circulent hors du site) |
+| `404.html` | Page « Page introuvable », servie par GitHub Pages pour toute adresse inexistante (voir l'exception aux liens relatifs dans « Principes du site ») |
+| `club3d/`, `clubrobotique/`, `horaires-et-acces/`, `blog/`, `about/`, `oorobot/`, `trender/`, `trender_fr/`, `2026/` | Redirections des adresses de l'ancien site (avant décembre 2026) vers les nouvelles pages : ne pas supprimer, des liens externes y mènent encore |
 | `robots.txt`, `llms.txt` | Consignes pour les robots ; résumé du FabLab pour les assistants IA (à garder à jour : voir « Changer un horaire ») |
 
 ### Vocabulaire du FabLab
