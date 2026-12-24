@@ -1,0 +1,23 @@
+# robots.txt du site du FabLab Lannion
+# Compromis provisoire (à valider avec le CA) : les robots d'IA qui
+# répondent aux questions en citant le site sont autorisés, ceux qui
+# collectent les textes pour entraîner des modèles sont bloqués.
+
+# Robots d'entraînement des modèles d'IA : bloqués
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+Disallow: /
+
+# Tous les autres (moteurs de recherche, et robots d'IA de recherche
+# comme OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot,
+# Claude-User) : autorisés
+User-agent: *
+# Modèles à recopier dans les pages (fragments, pas des pages à indexer)
+Disallow: /modeles/
+
+# À ajouter quand le domaine final sera en place :
+# Sitemap: https://www.fablab-lannion.org/sitemap.xml

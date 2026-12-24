@@ -1,0 +1,84 @@
+/* =========================================================
+   ATELIERS — section « Nos ateliers » de l'accueil
+   et pages d'atelier (club-robotique.html, club-3d.html)
+   Couleurs : variables de la charte uniquement.
+========================================================= */
+
+/* ---------- Section de l'accueil ---------- */
+.ateliers { padding-block:var(--espace-section); background:var(--bg-alt); }
+.ateliers__inner { width:var(--largeur-contenu); margin-inline:auto; }
+.ateliers h2 { font-size:clamp(1.6rem, 4vw, 2.25rem); margin-bottom:0.5rem; }
+.ateliers__intro { color:var(--text-2); max-width:40rem; margin-bottom:1.75rem; }
+.ateliers__liste { list-style:none; margin:0; padding:0; display:grid; gap:1.25rem; }
+@media (min-width:48rem) { .ateliers__liste { grid-template-columns:repeat(3, 1fr); } }
+
+.atelier-carte {
+  position:relative; display:flex; flex-direction:column; overflow:hidden;
+  background:var(--bg-card); border:1px solid var(--border); border-radius:1.25rem;
+  border-top:0.5rem solid var(--couleur-atelier, var(--color-violet));
+}
+.atelier-carte--violet { --couleur-atelier:var(--color-violet); }
+.atelier-carte--bleu   { --couleur-atelier:var(--color-bleu); }
+.atelier-carte--vert   { --couleur-atelier:var(--color-vert); }
+.atelier-carte__photo { display:block; width:100%; height:auto; aspect-ratio:3 / 2; object-fit:cover; }
+.atelier-carte__corps { display:flex; flex-direction:column; gap:0.75rem; flex:1; padding:clamp(1.1rem, 3vw, 1.5rem); }
+.atelier-carte h3 { font-size:1.35rem; margin:0; }
+.atelier-carte p { margin:0; }
+
+/* Un seul lien par carte, zone cliquable étendue à toute la carte */
+.atelier-carte h3 a { color:var(--heading); text-decoration:none; }
+.atelier-carte h3 a::after { content:""; position:absolute; inset:0; }
+.atelier-carte:hover { box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.atelier-carte:focus-within { outline:3px solid var(--focus-color); outline-offset:3px; }
+.atelier-carte h3 a:focus-visible { outline:none; text-decoration:underline; }
+.atelier-carte__suite { margin-top:auto; padding-top:0.25rem; font-weight:700; color:var(--link); }
+
+/* Pastilles de repérage (public, horaire) */
+.pastilles { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:0.4rem; }
+.pastilles li {
+  padding:0.25rem 0.6rem; border-radius:0.35rem; font-size:0.9rem; font-weight:500;
+  background:color-mix(in srgb, currentColor 12%, transparent); color:var(--heading);
+}
+
+
+/* ---------- Pages d'atelier ---------- */
+.atelier-page { padding-block:var(--espace-section); background:var(--bg); }
+.atelier-page__inner {
+  width:min(100% - 2 * var(--gouttiere), 60rem); margin-inline:auto;
+  display:grid; gap:clamp(1.5rem, 4vw, 2.5rem);
+}
+.atelier-page .fil-ariane { margin:0; font-size:0.95rem; }
+.atelier-page .fil-ariane a { color:var(--link); }
+.atelier-page h1 { font-size:clamp(2rem, 6vw, 3.25rem); line-height:1.1; margin:0 0 1rem; text-wrap:balance; }
+.atelier-page h2 { font-size:1.5rem; margin:0 0 0.75rem; }
+.atelier-page .chapeau { font-size:clamp(1.1rem, 2.2vw, 1.3rem); line-height:1.6; max-width:40rem; margin:1rem 0 0; }
+.atelier-page figure { margin:0; }
+.atelier-page figure img { display:block; width:100%; height:auto; border-radius:1rem; }
+.atelier-page figcaption { margin-top:0.5rem; font-size:0.8rem; color:var(--text-2); }
+.atelier-affiche { margin:0; }
+.atelier-affiche a { display:inline-flex; flex-direction:column; gap:0.5rem; max-width:15rem; color:var(--link); font-weight:600; }
+.atelier-affiche img { display:block; width:100%; height:auto; border-radius:0.5rem; box-shadow:0 0.25rem 1rem rgb(0 0 0 / 0.15); }
+.atelier-affiche a:hover span { text-decoration:none; }
+.atelier-page figcaption a { color:var(--link); }
+.atelier-bloc {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:1.25rem;
+  padding:clamp(1.25rem, 4vw, 2rem);
+}
+.atelier-bloc p:last-child { margin-bottom:0; }
+.atelier-bloc a:not(.btn) { color:var(--link); }
+.atelier-liste { margin:0; padding-left:1.25rem; display:grid; gap:0.35rem; }
+@media (min-width:40rem) { .atelier-liste--colonnes { grid-template-columns:repeat(2, 1fr); column-gap:2rem; } }
+
+.atelier-tarifs { width:100%; border-collapse:collapse; margin:0.75rem 0; }
+.atelier-tarifs caption { text-align:left; color:var(--text-2); padding-bottom:0.5rem; }
+.atelier-tarifs th, .atelier-tarifs td { padding:0.6rem 0.75rem; text-align:left; border-bottom:1px solid var(--border); }
+.atelier-tarifs thead th { color:var(--heading); border-bottom:2px solid var(--border); }
+.atelier-tarifs td:last-child, .atelier-tarifs th:last-child { text-align:right; font-weight:700; color:var(--heading); }
+.atelier-note { color:var(--text-2); }
+.atelier-actions { display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1rem; }
+.atelier-actions .btn { min-height:2.75rem; }
+.atelier-actions .btn-principal { background:var(--color-violet-fonce); color:var(--color-blanc); }
+.atelier-actions .btn-principal:hover { background:var(--color-violet); }
+.atelier-actions .btn:focus-visible { outline:3px solid var(--focus-color); outline-offset:3px; }
+.atelier-voir-aussi { margin:0; }
+.atelier-voir-aussi a { color:var(--link); }

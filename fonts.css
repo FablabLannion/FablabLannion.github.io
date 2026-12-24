@@ -1,0 +1,27 @@
+/* =========================================================
+   POLICES — fichier isolé, chargé APRÈS style.css.
+   Décision Fredoka en attente (voir ../fablab-context/feuille-de-route.md).
+   Pour changer d'avis, ne modifier QUE ce fichier :
+   - titres seulement (choix provisoire) : laisser tel quel ;
+   - tout le site : décommenter la ligne --font-texte ;
+   - pas du tout : retirer <link href="fonts.css"> des pages
+     (les piles système de style.css s'appliquent alors).
+   Fredoka : licence SIL OFL 1.1 (fonts/OFL-Fredoka.txt).
+   Fichier : police variable, largeur normale, graisses 300→700,
+   sous-ensemble latin (≈ 29 Ko).
+========================================================= */
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("fonts/Fredoka-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-titres: "Fredoka", var(--font-systeme);
+  --espacement-titres: 0.02em; /* proche du logo */
+  --graisse-titres: 600; /* SemiBold (700 = Bold) */
+  /* --font-texte: "Fredoka", var(--font-systeme); */
+}

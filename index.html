@@ -3,184 +3,348 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FabLab Lannion</title>
-  <link rel="icon" href="https://fablablannion.github.io/images/logo.png">
+  <title>FabLab Lannion – Atelier partagé : impression 3D, découpe laser, réparation</title>
+  <meta name="description" content="Le FabLab de Lannion est un atelier associatif ouvert à tous : impression 3D, découpe laser, électronique, réparation, avec des bénévoles pour vous guider.">
+  <link rel="canonical" href="https://www.fablab-lannion.org/">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="accueil.css">
+  <link rel="stylesheet" href="ateliers.css">
   <script src="navbar.js" defer></script>
 </head>
 <body>
 
-<!-- NAVBAR -->
+<a href="#contenu" class="lien-evitement">Aller au contenu</a>
+
 <nav-bar></nav-bar>
 
-<section class="présentation" id="accueil">
-  <div class="présentation-container">
-    <div>
-      <h2>FabLab Lannion</h2>
-      <p>
-Le FabLab de Lannion est un atelier de fabrication collaboratif ouvert à toutes et à tous. 
-        Dans cet atelier vous trouverez de nombreuses machines de création numérique ainsi que de l’outillage.
+<main id="contenu">
+
+<section class="hero" id="hero" aria-labelledby="hero-titre">
+  <div class="hero__inner">
+    <div class="hero__texte">
+      <p class="hero-surtitre">FabLab Lannion · Atelier partagé</p>
+      <h1 class="hero-titre" id="hero-titre"><span class="hero-titre__groupe">Fabriquer, réparer,</span> <span class="hero-titre__groupe">apprendre, ensemble</span></h1>
+      <p class="hero-accroche">Un atelier ouvert à toutes et à tous, avec des machines numériques, de l'outillage et des bénévoles pour vous accompagner.</p>
+      <ul class="hero-mots" aria-label="Exemples d'activités">
+        <li>Impression 3D</li>
+        <li>Découpe laser</li>
+        <li>Électronique</li>
+        <li>Réparation et réemploi</li>
+      </ul>
+      <p class="badge-rup">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="m12 5.8 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z"/><path fill="currentColor" d="M7.6 14.2 6 22l6-2.6 6 2.6-1.6-7.8a8.4 8.4 0 0 1-8.8 0z"/></svg>
+        Association d'intérêt général
       </p>
-      <p>
-Le Fablab est aussi un espace de médiation Numérique et Technique ou chacun peut y trouver sa place et monter en compétence dans une démarche d'éducation populaire.
-      </p>
-      <div class="buttons">
-        <a href="Tarifs.html" class="btn">Tarifs</a>
-        <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion" target="_blank" class="btn">Adhésion</a>
+      <div class="hero-actions">
+        <a href="#infos" class="btn btn-principal">Horaires et accès</a>
+        <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion" target="_blank" rel="noopener noreferrer" class="btn btn-secondaire lien-externe">Adhérer<span class="sr-only"> sur HelloAsso (nouvel onglet)</span></a>
+        <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion/formulaires/1" target="_blank" rel="noopener noreferrer" class="btn btn-secondaire lien-externe">Faire un don<span class="sr-only"> sur HelloAsso (nouvel onglet)</span></a>
       </div>
     </div>
+  </div>
 
-    <div class="horaires">
-      <h3>Horaires</h3>
-      <div class="horaire-item"><span>Mercredi</span><strong>18h00 - 23h00</strong></div>
-      <div class="horaire-item"><span>Vendredi</span><strong>12h30 - 17h30</strong></div>
-      <div class="horaire-item"><span>Samedi</span><strong>9h30 - 12h30</strong></div>
+  <!-- Photo par défaut dans le HTML (robots, sans JS) ; le script la remplace par une photo tirée au hasard -->
+  <img class="hero__fond" id="hero-fond" src="image/accueil/soudure-etincelles-1920.webp" srcset="image/accueil/soudure-etincelles-960.webp 960w, image/accueil/soudure-etincelles-1920.webp 1920w" sizes="100vw" width="1920" height="1280" fetchpriority="high" alt="Des bénévoles soudent à l'arc dans l'atelier : les étincelles jaillissent sous le masque de protection.">
+  <p class="hero__credit" id="hero-credit">Photo : FabLab Lannion</p>
+</section>
+<script src="accueil-fond.js"></script>
+
+<section class="services-section section-fond--accent">
+  <div class="services-title">
+    <h2>Ce que vous pouvez faire au FabLab</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icone" aria-hidden="true"><svg class="service-icone-svg" viewBox="0 0 50 50" fill="currentColor" focusable="false"><g><path d="M48.882,22.585l-4.271-1.412c-0.176-0.909-0.415-1.804-0.714-2.673l2.999-3.363l-0.293-0.603 c-0.507-1.044-1.095-2.059-1.746-3.017l-0.376-0.553l-4.391,0.914c-0.61-0.701-1.269-1.359-1.968-1.969l0.913-4.391l-0.553-0.376 c-0.964-0.655-1.979-1.242-3.019-1.746l-0.602-0.291L31.5,6.104c-0.871-0.299-1.766-0.538-2.673-0.714l-1.412-4.271L26.748,1.07 c-1.158-0.084-2.338-0.084-3.496,0l-0.667,0.048L21.173,5.39c-0.906,0.176-1.802,0.415-2.673,0.714l-3.363-2.999l-0.603,0.293 c-1.044,0.507-2.059,1.095-3.017,1.746L10.965,5.52l0.914,4.391c-0.701,0.61-1.359,1.269-1.969,1.968L5.52,10.965l-0.376,0.553 c-0.655,0.964-1.242,1.979-1.746,3.019l-0.291,0.602L6.104,18.5c-0.299,0.871-0.538,1.766-0.714,2.673l-4.271,1.412L1.07,23.252 C1.028,23.831,1,24.411,1,25s0.028,1.169,0.07,1.748l0.048,0.667l4.271,1.412c0.176,0.909,0.415,1.804,0.714,2.673l-2.999,3.363 l0.293,0.603c0.507,1.044,1.095,2.059,1.746,3.017l0.376,0.553l4.391-0.914c0.61,0.701,1.269,1.359,1.968,1.969l-0.913,4.391 l0.553,0.376c0.964,0.655,1.979,1.242,3.019,1.746l0.602,0.291l3.362-2.997c0.871,0.299,1.766,0.538,2.673,0.714l1.412,4.271 l0.667,0.048C23.831,48.972,24.411,49,25,49s1.169-0.028,1.748-0.07l0.667-0.048l1.412-4.271c0.909-0.176,1.804-0.415,2.673-0.714 l3.363,2.999l0.603-0.293c1.044-0.507,2.059-1.095,3.017-1.746l0.553-0.376l-0.914-4.391c0.701-0.61,1.359-1.269,1.969-1.968 l4.391,0.913l0.376-0.553c0.655-0.964,1.242-1.979,1.746-3.019l0.291-0.602L43.896,31.5c0.299-0.871,0.538-1.767,0.714-2.673 l4.271-1.412l0.048-0.667C48.972,26.169,49,25.589,49,25s-0.028-1.169-0.07-1.748L48.882,22.585z M46.976,25.938l-4.135,1.367 l-0.098,0.599c-0.191,1.183-0.503,2.348-0.925,3.463l-0.214,0.566l2.898,3.252c-0.287,0.55-0.601,1.091-0.936,1.617l-4.247-0.884 l-0.384,0.47c-0.76,0.928-1.617,1.785-2.549,2.548l-0.47,0.384l0.885,4.247c-0.525,0.334-1.065,0.647-1.617,0.937l-3.252-2.9 l-0.567,0.216c-1.11,0.421-2.275,0.731-3.462,0.924l-0.599,0.098l-1.367,4.135c-0.621,0.031-1.256,0.031-1.877,0l-1.367-4.135 l-0.599-0.098c-1.184-0.191-2.349-0.503-3.462-0.925l-0.567-0.215l-3.252,2.899c-0.55-0.287-1.091-0.601-1.617-0.936l0.884-4.247 l-0.47-0.384c-0.928-0.76-1.785-1.617-2.548-2.549l-0.384-0.47l-4.247,0.885c-0.334-0.525-0.647-1.065-0.937-1.617l2.9-3.252 l-0.216-0.567c-0.421-1.11-0.731-2.275-0.924-3.462l-0.098-0.599l-4.135-1.367C3.009,25.628,3,25.315,3,25s0.009-0.628,0.024-0.938 l4.135-1.367l0.098-0.599c0.191-1.184,0.503-2.349,0.925-3.462l0.215-0.567l-2.899-3.252c0.287-0.55,0.601-1.091,0.936-1.617 l4.247,0.884l0.384-0.47c0.76-0.928,1.617-1.785,2.549-2.548l0.47-0.384l-0.885-4.247c0.525-0.334,1.065-0.647,1.617-0.937 l3.252,2.899l0.566-0.214c1.115-0.422,2.28-0.733,3.463-0.925l0.599-0.098l1.367-4.135c0.621-0.031,1.256-0.031,1.877,0 l1.367,4.135l0.599,0.098c1.184,0.191,2.349,0.503,3.462,0.925l0.567,0.215l3.252-2.899c0.55,0.287,1.091,0.601,1.617,0.936 l-0.884,4.247l0.47,0.384c0.928,0.76,1.785,1.617,2.548,2.549l0.384,0.47l4.247-0.885c0.334,0.525,0.647,1.065,0.937,1.617 l-2.9,3.252l0.216,0.567c0.421,1.11,0.731,2.275,0.924,3.462l0.098,0.599l4.135,1.367C46.991,24.372,47,24.685,47,25 S46.991,25.628,46.976,25.938z"/><path d="M24.709,11.004c-5.189,0.147-9.542,4.488-9.703,9.677c-0.096,3.021,1.162,5.89,3.448,7.869C20.072,29.95,21,31.911,21,34v1 v4h3v2h2v-2h3v-4.068v-1c0-2,0.947-3.979,2.599-5.428C33.761,26.606,35,23.872,35,21c0-2.726-1.076-5.272-3.031-7.172 C30.015,11.929,27.429,10.955,24.709,11.004z M27,37h-4v-2h4V37z M30.28,27c-1.82,1.598-2.963,3.726-3.223,6H26v-9.586l2.707-2.707 l-1.414-1.414L25,21.586l-2.293-2.293l-1.414,1.414L24,23.414V33h-1.05c-0.245-2.261-1.376-4.395-3.188-5.962 c-1.829-1.584-2.834-3.878-2.758-6.295c0.129-4.15,3.61-7.622,7.761-7.739c2.188-0.075,4.246,0.738,5.81,2.258 C32.139,16.782,33,18.819,33,21C33,23.296,32.009,25.483,30.28,27z"/></g><g></g></svg></span>
+      <h3>Découvrir et utiliser des machines</h3>
+      <p>Le FabLab met à disposition des machines numériques pour concevoir et fabriquer des objets variés.</p>
     </div>
+    <div class="service-card">
+      <span class="service-icone" aria-hidden="true"><svg class="service-icone-svg" viewBox="0 0 64 64" fill="currentColor" focusable="false"><path d="M58.75,13.4667969h-3.2124023v-3.2119141c0-0.5527344-0.4477539-1-1-1H37.8974609 c-2.484314,0-4.6769409,1.3032837-5.897644,3.3493042c-1.2213745-2.0466309-3.4135742-3.3493042-5.8972778-3.3493042H9.4624023 c-0.5522461,0-1,0.4472656-1,1v3.2119141H5.25c-0.5522461,0-1,0.4472656-1,1v39.2783203c0,0.5527344,0.4477539,1,1,1h53.5 c0.5522461,0,1-0.4472656,1-1V14.4667969C59.75,13.9140625,59.3022461,13.4667969,58.75,13.4667969z M10.4624023,45.1660156 h15.8505859c0.303894,0,0.5994873,0.0341797,0.8874512,0.0897217c0.0939331,0.0181274,0.1824341,0.0499268,0.274353,0.0736084 c0.1898193,0.0488281,0.3776855,0.1021118,0.5574341,0.1734009c0.1020508,0.0404663,0.1989746,0.09021,0.2973633,0.1375732 c0.1594238,0.0766602,0.3154907,0.1587524,0.4643555,0.2523193c0.0953979,0.0599976,0.1876221,0.1242676,0.2782593,0.1907959 c0.1395874,0.1025391,0.2724609,0.2129517,0.3997192,0.3299561c0.081665,0.0750122,0.163269,0.1499634,0.2393799,0.2305908 c0.1234131,0.1306763,0.2351074,0.2714844,0.3430786,0.4156494c0.0615845,0.0822754,0.1274414,0.1610718,0.1836548,0.2474365 c0.1151123,0.1768188,0.2123413,0.3653564,0.3031006,0.5575562c0.0310669,0.0657349,0.0706787,0.1264648,0.0987549,0.1937866 c0.1057739,0.2539673,0.1870728,0.5200806,0.2470703,0.7941284H10.4624023V45.1660156z M33.3601074,48.0584106 c0.0280762-0.0673218,0.067688-0.1280518,0.0987549-0.1937866c0.0907593-0.1921997,0.1879883-0.3807373,0.3031006-0.5575562 c0.0562134-0.0863647,0.1220703-0.1651611,0.1836548-0.2474365c0.1079712-0.144165,0.2196655-0.2849731,0.3430786-0.4156494 c0.0761108-0.0806274,0.1577148-0.1555786,0.2393799-0.2305908c0.1272583-0.1170044,0.2601318-0.227417,0.3997192-0.3299561 c0.0906372-0.0665283,0.1828613-0.1307983,0.2782593-0.1907959c0.1488647-0.0935669,0.3049316-0.1756592,0.4643555-0.2523193 c0.0983887-0.0473633,0.1953125-0.0971069,0.2973633-0.1375732c0.1797485-0.0712891,0.3676147-0.1245728,0.5574341-0.1734009 c0.0919189-0.0236816,0.1804199-0.055481,0.274353-0.0736084c0.2879639-0.055542,0.5835571-0.0897217,0.8874512-0.0897217 h15.8505859v3.6865234H33.1130371C33.1730347,48.5784912,33.2543335,48.3123779,33.3601074,48.0584106z M37.8974609,11.2548828 h15.6401367v3.2119141v28.6992188H37.6870117c-0.2294312,0-0.4561768,0.0118408-0.6797485,0.0344849 c-0.0412598,0.0041504-0.0809326,0.0133667-0.1219482,0.0183105c-0.078125,0.0093384-0.1544189,0.0231323-0.2316895,0.0352173 c-0.1020508,0.0159302-0.2058105,0.0266113-0.3062744,0.0471191c-0.074585,0.0151978-0.1460571,0.0383301-0.2197266,0.0560303 c-0.0117798,0.0028687-0.0234375,0.0061035-0.0352173,0.0089722c-0.0775146,0.019104-0.1549683,0.0371704-0.2313843,0.0588989 c-0.0501709,0.0142822-0.1018677,0.0244751-0.1515503,0.039856c-0.0734253,0.0227661-0.1432495,0.0529175-0.2155151,0.078125 c-0.0942383,0.0328979-0.1887817,0.0649414-0.2810669,0.1018677c-0.0265503,0.0106201-0.0545044,0.0183105-0.0808716,0.0292969 c-0.0116577,0.0048218-0.0233154,0.0095215-0.0349121,0.0144043c-0.0701904,0.0296021-0.1364746,0.06604-0.2054443,0.0979004 c-0.126709,0.0585938-0.2543945,0.1154785-0.3766479,0.1817017c-0.026123,0.0141602-0.0508423,0.0305176-0.0767822,0.0450439 c-0.0593872,0.0332031-0.1156006,0.0704956-0.1738892,0.1054077c-0.1000977,0.0599365-0.2019653,0.1170654-0.298584,0.1820068 c-0.0593872,0.039917-0.114502,0.0852661-0.1725464,0.1270142c-0.0637207,0.0458374-0.1268311,0.0916138-0.1888428,0.1396484 c-0.0500488,0.0388184-0.102356,0.074707-0.1513062,0.1148682c-0.0703125,0.0577393-0.1351929,0.1213989-0.203125,0.1818848 c-0.0360718,0.0321045-0.0724487,0.0636597-0.1077881,0.0964966c-0.0375366,0.0348511-0.0775757,0.0666504-0.1142578,0.102356 C33.0189819,45.0716553,33.0089111,45.0791626,33,45.0878906V16.1523438c0-0.4814453,0.0678711-0.9521484,0.2026367-1.4003906 C33.8251953,12.6601562,35.7119141,11.2548828,37.8974609,11.2548828z M10.4624023,11.2548828h15.6401367 c2.1855469,0,4.0722656,1.4052734,4.6958008,3.5C30.9321289,15.2001953,31,15.6708984,31,16.1523438v28.9355469 c-0.0089111-0.008728-0.0189819-0.0162354-0.0278931-0.0249634c-0.0366821-0.0357056-0.0767212-0.0675049-0.1142578-0.102356 c-0.0353394-0.0328369-0.0717163-0.0643921-0.1077881-0.0964966c-0.0679321-0.0604858-0.1328125-0.1241455-0.203125-0.1818848 c-0.0489502-0.0401611-0.1012573-0.0760498-0.1513062-0.1148682c-0.0620117-0.0480347-0.1251221-0.093811-0.1888428-0.1396484 c-0.0580444-0.041748-0.1131592-0.0870972-0.1725464-0.1270142c-0.0966187-0.0649414-0.1984863-0.1220703-0.298584-0.1820068 c-0.0582886-0.0349121-0.114502-0.0722046-0.1738892-0.1054077c-0.0259399-0.0145264-0.0506592-0.0308838-0.0767822-0.0450439 c-0.1222534-0.0662231-0.249939-0.1231079-0.3766479-0.1817017c-0.0689697-0.0318604-0.1352539-0.0682983-0.2054443-0.0979004 c-0.0115967-0.0048828-0.0232544-0.0095825-0.0349121-0.0144043c-0.0263672-0.0109863-0.0543213-0.0186768-0.0808716-0.0292969 c-0.0922852-0.0369263-0.1868286-0.0689697-0.2810669-0.1018677c-0.0722656-0.0252075-0.1420898-0.0553589-0.2155151-0.078125 c-0.0496826-0.0153809-0.1013794-0.0255737-0.1515503-0.039856c-0.076416-0.0217285-0.1538696-0.0397949-0.2313843-0.0588989 c-0.0117798-0.0028687-0.0234375-0.0061035-0.0352173-0.0089722c-0.0736694-0.0177002-0.1451416-0.0408325-0.2197266-0.0560303 c-0.1004639-0.0205078-0.2042236-0.031189-0.3062744-0.0471191c-0.0772705-0.012085-0.1535645-0.0258789-0.2316895-0.0352173 c-0.0410156-0.0049438-0.0806885-0.0141602-0.1219482-0.0183105c-0.2235718-0.022644-0.4503174-0.0344849-0.6797485-0.0344849 H10.4624023V14.4667969V11.2548828z M57.75,52.7451172H6.25V15.4667969h2.2124023v28.6992188v5.6865234c0,0.5527344,0.4477539,1,1,1 H32h22.5375977c0.5522461,0,1-0.4472656,1-1v-5.6865234V15.4667969H57.75V52.7451172z"/><path d="M13.875,21.375H27.5c0.5522461,0,1-0.4472656,1-1s-0.4477539-1-1-1H13.875c-0.5522461,0-1,0.4472656-1,1 S13.3227539,21.375,13.875,21.375z"/><path d="M13.875,26.125H27.5c0.5522461,0,1-0.4472656,1-1s-0.4477539-1-1-1H13.875c-0.5522461,0-1,0.4472656-1,1 S13.3227539,26.125,13.875,26.125z"/><path d="M13.875,30.875H27.5c0.5522461,0,1-0.4472656,1-1s-0.4477539-1-1-1H13.875c-0.5522461,0-1,0.4472656-1,1 S13.3227539,30.875,13.875,30.875z"/><path d="M37.125,28.25H50.75c0.5522461,0,1-0.4472656,1-1s-0.4477539-1-1-1H37.125c-0.5522461,0-1,0.4472656-1,1 S36.5727539,28.25,37.125,28.25z"/><path d="M37.125,33H50.75c0.5522461,0,1-0.4472656,1-1s-0.4477539-1-1-1H37.125c-0.5522461,0-1,0.4472656-1,1 S36.5727539,33,37.125,33z"/><path d="M37.125,37.75H50.75c0.5522461,0,1-0.4472656,1-1s-0.4477539-1-1-1H37.125c-0.5522461,0-1,0.4472656-1,1 S36.5727539,37.75,37.125,37.75z"/></svg></span>
+      <h3>Apprendre de nouvelles compétences</h3>
+      <p>Des FabManagers vous accompagnent pour apprendre à utiliser les machines et les logiciels de conception.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icone" aria-hidden="true"><svg class="service-icone-svg" viewBox="0 0 1706.66 1706.66" fill="currentColor" focusable="false"><g><path d="M322.79 1706.56c-21.81,0 -118.26,-6.46 -124.4,-34.44 -1.46,-6.65 0.58,-13.59 5.4,-18.43l197.63 -197.63 -50.32 -100.48 -100.5 -50.32 -197.61 197.62c-10.25,10.23 -27.83,6.52 -32.89,-7.2 -97.16,-263.96 166.12,-516.73 424.76,-412.05l269.84 -269.91c18.61,-18.63 46.91,9.66 28.28,28.28l-279.46 279.48c-5.92,5.89 -14.86,7.5 -22.44,4.04 -215.73,-98.41 -448.71,97.64 -392.89,325.56l184.3 -184.31c6.09,-6.09 15.4,-7.6 23.1,-3.75 19.15,9.58 122.07,56.26 128.28,68.7l59.75 119.35c3.86,7.71 2.35,17.02 -3.75,23.1l-184.32 184.31c227.87,55.78 424.07,-177.15 325.56,-392.88 -3.47,-7.59 -1.85,-16.53 4.06,-22.44l233.22 -233.22c18.63,-18.65 46.89,9.7 28.28,28.3l-223.61 223.6c85.42,211.08 -69.46,444.72 -300.25,444.72zm701.27 -854.04c-17.63,0 -26.82,-21.48 -14.15,-34.14l233.2 -233.22c5.91,-5.9 14.87,-7.51 22.44,-4.06 215.76,98.45 448.67,-97.66 392.88,-325.55l-184.3 184.32c-6.08,6.11 -15.4,7.57 -23.1,3.75 -19.09,-9.52 -122.06,-56.29 -128.28,-68.67l-59.76 -119.35c-3.85,-7.7 -2.34,-17 3.75,-23.1l184.32 -184.31c-227.87,-55.86 -424.04,177.22 -325.56,392.88 3.47,7.6 1.86,16.54 -4.04,22.45l-279.45 279.47c-18.61,18.63 -46.91,-9.66 -28.28,-28.28l269.89 -269.89c-104.96,-259.37 149.31,-521.8 412.04,-424.74 13.66,5.05 17.5,22.6 7.2,32.89l-197.61 197.61 50.32 100.5 100.47 50.32 197.62 -197.63c10.35,-10.35 27.87,-6.41 32.9,7.2 97.14,262.69 -165.39,516.98 -424.74,412.06l-223.61 223.64c-3.91,3.9 -9.04,5.85 -14.15,5.85z"/><path d="M1428.36 1660.09c-62.13,0 -120.4,-24.02 -164.06,-67.68l-360.85 -360.87c-18.65,-18.65 9.7,-46.91 28.3,-28.29l360.85 360.85c120.32,120.35 327.47,35.11 327.47,-135.74 0,-51.46 -19.87,-99.67 -55.97,-135.74l-360.84 -360.85c-18.65,-18.65 9.69,-46.91 28.29,-28.3l360.84 360.85c144.31,144.34 43.95,395.76 -164.03,395.76z"/><path d="M1016.17 1335.96c-17.64,0 -26.81,-21.5 -14.15,-34.16l299.78 -299.78c18.65,-18.65 46.91,9.7 28.3,28.3l-299.78 299.78c-3.91,3.91 -9.03,5.86 -14.14,5.86z"/><path d="M1102.21 1422.01c-17.64,0 -26.81,-21.5 -14.15,-34.16l299.79 -299.8c18.65,-18.65 46.91,9.7 28.29,28.3l-299.78 299.8c-3.91,3.92 -9.03,5.86 -14.14,5.86z"/><path d="M1434.61 1543.93c-96.86,0 -145.96,-117.94 -77.29,-186.61 68.76,-68.76 186.61,-19.74 186.61,77.29 0,60.39 -48.93,109.32 -109.31,109.32zm0 -178.62c-91.12,0 -91.12,138.62 0,138.62 91.29,0 91.28,-138.62 0,-138.62z"/><path d="M863.48 1278.49c-28.72,0 -45.48,-24.15 -68.97,-47.64 -20.05,-20.05 -20.06,-52.65 0,-72.69l363.63 -363.63c19.4,-19.39 53.35,-19.36 72.69,0 20.55,20.56 75.08,62.86 32.61,105.3l-363.6 363.65c-9.71,9.69 -22.61,15.01 -36.36,15.01zm331.01 -458.98c-3.07,0 -5.93,1.18 -8.07,3.31l-363.63 363.63c-12.08,12.08 11.93,28.04 32.63,48.74 4.25,4.25 11.86,4.28 16.14,0l363.62 -363.65c13.53,-13.51 -33.17,-52.03 -40.68,-52.03z"/><path d="M894.7 1106.27c-5.11,0 -10.24,-1.96 -14.15,-5.87l-88.86 -88.87c-12.07,-12.07 -15.33,-30.99 -3.43,-42.86l180.41 -180.4c11.98,-11.97 30.88,-8.52 42.83,3.45l88.88 88.85c18.63,18.65 -9.7,46.91 -28.3,28.29l-83.72 -83.72 -163.23 163.24 83.72 83.74c12.63,12.63 3.52,34.15 -14.15,34.15z"/><path d="M843.1 962.13c-5.12,0 -10.24,-1.96 -14.13,-5.86l-430.31 -430.31 -136.36 -36.54c-5.25,-1.42 -9.7,-4.9 -12.33,-9.65l-133.25 -241.5c-4.3,-7.81 -2.93,-17.51 3.37,-23.81l94.37 -94.37c6.3,-6.3 16,-7.67 23.8,-3.37l241.5 133.23c4.77,2.62 8.25,7.08 9.65,12.33l36.53 136.36 430.31 430.31c18.64,18.62 -9.69,46.91 -28.29,28.28l-434.09 -434.07c-8.3,-8.3 -35.57,-122.4 -40.91,-142.29l-220.87 -121.86 -73.11 73.1 121.86 220.87c19.87,5.32 134,32.61 142.29,40.9l434.1 434.09c12.66,12.65 3.49,34.15 -14.14,34.15z"/></g></svg></span>
+      <h3>Apprendre à réparer</h3>
+      <p>Les machines du FabLab permettent de fabriquer des pièces de rechange et de réparer vos objets du quotidien.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icone" aria-hidden="true"><svg class="service-icone-svg" viewBox="0 0 512.003 512" fill="currentColor" focusable="false"><g transform="translate(0.001)"><g><path d="M85.364,451.132a6,6,0,1,0-12,0c0,2.79-.725,4.876-2.154,6.135-1.612,1.421-4.315,2.186-8.1,2.186a15.461,15.461,0,0,1-9.953-3.4,9.3,9.3,0,0,1-3.582-7.036V349.4a6,6,0,1,0-12,0v99.613a21.129,21.129,0,0,0,7.9,16.178,27.465,27.465,0,0,0,17.64,6.258c6.833,0,12.2-1.815,16.024-5.186,4.136-3.643,6.232-8.782,6.232-15.135Z"/><path d="M66.421,214.416H14.806A2.811,2.811,0,0,0,12,217.222V352.7c0,11.274,13.659,16.784,21.533,8.91a12.585,12.585,0,0,0,3.713-8.91V255.275a6,6,0,0,1,12,0V352.7a24.555,24.555,0,0,1-7.228,17.4C26.68,385.433,0,374.705,0,352.7V217.222a14.858,14.858,0,0,1,14.807-14.806H189.054a23.241,23.241,0,0,1,16.465,6.841c.125.125.243.255.354.387a23.293,23.293,0,0,1-16.819,39.382H90.311a6,6,0,1,1,0-12h98.743A11.3,11.3,0,0,0,197.3,217.99c-.09-.08-.177-.162-.263-.248a11.271,11.271,0,0,0-7.98-3.326H66.421Z"/><path d="M120.809,243.026a6,6,0,0,0-12,0v203.25a13.758,13.758,0,0,1-3.652,9.442,11.486,11.486,0,0,1-8.365,3.736h0a11.486,11.486,0,0,1-8.365-3.736,13.758,13.758,0,0,1-3.652-9.442V354.767a6,6,0,1,0-12,0v91.508a25.755,25.755,0,0,0,6.933,17.646,23.391,23.391,0,0,0,17.083,7.532h0a23.391,23.391,0,0,0,17.084-7.532,25.755,25.755,0,0,0,6.933-17.646V243.026Z"/><path d="M72.007,120.447a38.16,38.16,0,1,1-26.982,11.177,38.045,38.045,0,0,1,26.982-11.177Zm18.5,19.662a26.158,26.158,0,1,0,7.662,18.5A26.079,26.079,0,0,0,90.5,140.109Z"/><path d="M238.445,40.549H487.306a6,6,0,0,1,6,6v203.73a6,6,0,0,1-6,6H238.445a6,6,0,0,1-6-6V46.549a6,6,0,0,1,6-6Zm242.861,12H244.445v191.73H481.306V52.549Z"/><path d="M237.313,244.278H490.37a21.571,21.571,0,0,1,15.284,6.35c.125.125.243.256.355.389A21.539,21.539,0,0,1,512,265.911v3.549a21.554,21.554,0,0,1-6.348,15.26l-4.243-4.219,4.244,4.241c-.125.125-.255.243-.389.355a21.538,21.538,0,0,1-14.9,5.994H237.313a21.554,21.554,0,0,1-15.26-6.348l4.219-4.243-4.241,4.244c-.125-.125-.243-.255-.356-.389a21.538,21.538,0,0,1-5.994-14.9v-3.549a21.554,21.554,0,0,1,6.348-15.26v-.022h0a21.571,21.571,0,0,1,15.283-6.35Zm253.057,12H237.313a9.6,9.6,0,0,0-6.8,2.835l-.012-.012a9.638,9.638,0,0,0-2.822,6.81v3.549a9.63,9.63,0,0,0,2.589,6.568l.243.229-.012.012h0a9.638,9.638,0,0,0,6.81,2.822H490.37a9.63,9.63,0,0,0,6.568-2.589l.229-.243.012.012h0A9.638,9.638,0,0,0,500,269.46v-3.549a9.628,9.628,0,0,0-2.585-6.565l-.248-.234a9.6,9.6,0,0,0-6.8-2.835Z"/><path d="M315.216,286.9a5.974,5.974,0,1,0-11.391-3.609L252.248,444.628a5.974,5.974,0,1,0,11.391,3.609Z"/><path d="M369.816,285.093a5.976,5.976,0,0,0-11.953,0L357.7,449.012a5.976,5.976,0,1,0,11.953,0Z"/><path d="M414.5,282.685a5.974,5.974,0,1,0-11.391,3.609L454.69,447.633a5.974,5.974,0,1,0,11.391-3.609Z"/><path d="M293.244,58.115H434.437a16.894,16.894,0,0,1,11.96,4.976l-4.219,4.243,4.241-4.244q.2.2.371.406A16.881,16.881,0,0,1,451.4,75.075V97a16.913,16.913,0,0,1-4.977,11.983c-.132.132-.269.256-.41.374a16.9,16.9,0,0,1-11.573,4.6H293.244A16.993,16.993,0,0,1,276.283,97V75.075A16.92,16.92,0,0,1,281.272,63.1l-.012-.012h0l0,0a16.919,16.919,0,0,1,11.979-4.972Zm141.193,12H293.244a4.946,4.946,0,0,0-3.5,1.462h0L285.5,67.335l4.219,4.243a4.927,4.927,0,0,0-1.439,3.5V97a4.993,4.993,0,0,0,4.961,4.961H434.437a4.931,4.931,0,0,0,3.28-1.233l.217-.229A4.946,4.946,0,0,0,439.4,97V75.075a4.976,4.976,0,0,0-1.254-3.3l-.206-.2.012-.012-.013-.013a4.975,4.975,0,0,0-3.5-1.437Z"/><path d="M264.387,143.217a6,6,0,1,0,0,12H450.065a6,6,0,1,0,0-12H264.387Z"/><path d="M266.965,178.033a6,6,0,1,0,0,12H452.643a6,6,0,1,0,0-12H266.965Z"/><path d="M269.544,212.847a6,6,0,1,0,0,12H455.222a6,6,0,1,0,0-12Z"/><path d="M162.3,238.338a5.988,5.988,0,1,0,7.453,9.376c34.794-27.626,121.85-93.526,122.1-93.715a5.991,5.991,0,1,0-7.219-9.562c-.25.189-87.3,66.084-122.334,93.9Z"/></g><rect width="512" height="512" fill="none"/></g></svg></span>
+      <h3>Transmettre des connaissances</h3>
+      <p>Devenez FabManager et partagez vos connaissances pour aider les autres et faire vivre les projets du FabLab.</p>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos" aria-label="Infos pratiques">
+  <div class="infos-grille">
+    <div class="infos-carte">
+      <h2>Atelier libre : horaires d'ouverture</h2>
+      <!-- HORAIRES-ATELIER-LIBRE : à modifier aussi dans contacts.html (grep HORAIRES) -->
+      <dl class="infos-horaires">
+        <dt>Mercredi</dt><dd>18h00 – 23h00</dd>
+        <dt>Vendredi</dt><dd>12h30 – 17h30</dd>
+        <dt>Samedi</dt><dd>9h30 – 12h30 <small>(en autonomie)</small></dd>
+      </dl>
+    </div>
+    <div class="infos-carte">
+      <h2>Nous trouver</h2>
+      <address>6 rue du 73ème Territorial<br>22300 Lannion</address>
+      <p><a href="https://www.openstreetmap.org/?mlat=48.7286341&amp;mlon=-3.4629923#map=17/48.7286341/-3.4629923" target="_blank" rel="noopener noreferrer" class="lien-externe">Voir sur la carte (OpenStreetMap)<span class="sr-only"> (nouvel onglet)</span></a></p>
+      <details class="infos-acces">
+        <summary>Comment entrer</summary>
+        <p>Le FabLab est dans les locaux du foyer de jeunes travailleurs.</p>
+        <ol>
+          <li>La porte devrait être ouverte jusqu'à 22h.</li>
+          <li>Après 22h, sonnez : le gardien devrait venir vous ouvrir.</li>
+          <li>Sinon, tapez aux fenêtres de la pièce du rez-de-chaussée à l'angle de la rue (pièce arrondie) : quelqu'un devrait venir vous ouvrir.</li>
+          <li>Suivez le fléchage.</li>
+        </ol>
+      </details>
+    </div>
+    <div class="infos-carte">
+      <h2>Ateliers et formations</h2>
+      <p>Ouverts à tous, sur inscription : <a href="mailto:atelier@fablab-lannion.org">atelier@fablab-lannion.org</a></p>
+      <p>Prix libre sauf mention contraire, matériel fourni. Les enfants viennent accompagnés d'un adulte.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     NOS ATELIERS (directive du président : robots enfants, 3D, remédiation numérique)
+========================== -->
+<section class="ateliers section-fond--teinte-1" id="ateliers" aria-labelledby="ateliers-titre">
+  <div class="ateliers__inner">
+  <h2 id="ateliers-titre">Nos ateliers</h2>
+  <p class="ateliers__intro">Des rendez-vous réguliers pour apprendre en faisant, à tout âge.</p>
+  <!-- À FOURNIR : texte et jours de l'atelier de réparation / remédiation numérique -->
+  <ul class="ateliers__liste">
+    <li class="atelier-carte atelier-carte--violet">
+      <img class="atelier-carte__photo" src="image/accueil/fraiseuse-numerique-960.webp" width="960" height="640" loading="lazy" alt="Une fraiseuse numérique grave un circuit imprimé sur une plaque de cuivre.">
+      <div class="atelier-carte__corps">
+        <h3><a href="club-robotique.html">Club robotique</a></h3>
+        <ul class="pastilles" aria-label="En bref"><li>11 à 14 ans</li><li>Mercredi 14h–16h</li></ul>
+        <p>Conçois un bras robotisé et un robot roulant, et repars avec ce que tu as construit.</p>
+        <p class="atelier-carte__suite" aria-hidden="true">Découvrir le club →</p>
+      </div>
+    </li>
+    <li class="atelier-carte atelier-carte--bleu">
+      <img class="atelier-carte__photo" src="image/accueil/piege-frelon-960.webp" width="960" height="640" loading="lazy" alt="Un piège à frelons imprimé en 3D, posé sur un bocal en verre et tenu à la main.">
+      <div class="atelier-carte__corps">
+        <h3><a href="club-3d.html">Club 3D</a></h3>
+        <!-- HORAIRES-CLUB-3D : à modifier aussi dans club-3d.html (2 fois) (grep HORAIRES) -->
+        <ul class="pastilles" aria-label="En bref"><li>Vendredi 19h30–21h</li><li>40 € le trimestre</li></ul>
+        <p>Apprenez à modéliser des objets en 3D, puis à les imprimer.</p>
+        <p class="atelier-carte__suite" aria-hidden="true">Découvrir le club →</p>
+      </div>
+    </li>
+    <li class="atelier-carte atelier-carte--vert">
+      <img class="atelier-carte__photo" src="image/accueil/reparation-ordinateur-960.webp" width="960" height="640" loading="lazy" alt="Ordinateurs portables et tour démontés sur une table, avec des outils : des participants les réparent.">
+      <div class="atelier-carte__corps">
+        <h3><a href="partenaires.html">Réparer plutôt que jeter</a></h3>
+        <ul class="pastilles" aria-label="En bref"><li>Repair Café</li><li>Réparation d'ordinateurs</li></ul>
+        <p>Un objet ou un ordinateur en panne ? Des bénévoles et des partenaires vous aident à le réparer.</p>
+        <p class="atelier-carte__suite" aria-hidden="true">Voir les partenaires →</p>
+      </div>
+    </li>
+  </ul>
   </div>
 </section>
 
 <!-- =========================
      PLANNING CETTE SEMAINE
 ========================== -->
-<section class="semaine-section-block">
+<section class="semaine-section-block section-fond--teinte-2">
   <div class="container">
-    <h2>📅 Cette semaine au FabLab</h2>
+    <h2>Cette semaine au FabLab</h2>
     <p class="planning-sous-titre">Retrouvez les ateliers et événements prévus cette semaine.</p>
-    <div class="semaine-events" id="semaineEvents">
-      <div class="semaine-vide">Chargement…</div>
+    <div class="semaine-events" id="semaineEvents" aria-live="polite">
+      <p class="semaine-vide">Chargement du planning…</p>
     </div>
-    <a href="actualités.html" class="semaine-lien">Voir le planning du mois →</a>
+    <a href="actualites.html" class="semaine-lien">Voir le planning du mois →</a>
   </div>
 </section>
 
-<section class="services-section">
-  <div class="services-title">
-    <h2>Au fablab vous pouvez ...</h2>
-  </div>
-  <div class="services-grid">
-    <div class="service-card">
-      <div class="service-img"><img src="image/innovation-icon.svg" alt="Découpe laser"></div>
-      <h3>Découvrir et utiliser des machines</h3>
-      <p>Le FabLab met à disposition des machines numériques pour concevoir et fabriquer des objets variés.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-img"><img src="image/learning-icon.svg" alt="Impression 3D"></div>
-      <h3>Apprendre de nouvelles compétences</h3>
-      <p>Des FabManagers vous accompagnent pour apprendre à utiliser les machines et les logiciels de conception.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-img"><img src="image/reparation-icon.svg" alt="Découpe vinyle"></div>
-      <h3>Apprendre à réparer</h3>
-      <p>Les machines du FabLab permettent de fabriquer des pièces de rechange et de réparer vos objets du quotidien.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-img"><img src="image/teach-icon.svg" alt="Électronique"></div>
-      <h3>Transmettre des connaissances</h3>
-      <p>Devenez FabManager et partagez vos connaissances pour aider les autres et faire vivre les projets du FabLab.</p>
-    </div>
-  </div>
-</section>
-  
-<!-- ========================= On met de coté les blocs machines, redondance ?
-<section class="machines-section" id="machines">
-  <div class="container">
-    <div class="section-title">
-      <h2>Nos Machines</h2>
-      <p>Découvrez les équipements disponibles au FabLab.</p>
-    </div>
-    <div class="cards collapsed" id="machinesList">
-      <div class="card machine-card">
-        <div class="machine-image"><img src="image/3d.jpg" alt="machine 3D"></div>
-        <div class="machine-content"><h3>Imprimante 3D</h3><p>Réalisez des prototypes, pièces et objets personnalisés grâce à l'impression 3D.</p></div>
-      </div>
-      <div class="card machine-card">
-        <div class="machine-image"><img src="image/3d.jpg" alt="machine 3D"></div>
-        <div class="machine-content"><h3>Imprimante 3D</h3><p>Réalisez des prototypes, pièces et objets personnalisés grâce à l'impression 3D.</p></div>
-      </div>
-      <div class="card machine-card">
-        <div class="machine-image"><img src="image/3d.jpg" alt="machine 3D"></div>
-        <div class="machine-content"><h3>Imprimante 3D</h3><p>Réalisez des prototypes, pièces et objets personnalisés grâce à l'impression 3D.</p></div>
-      </div>
-    </div>
+<!-- =========================
+     SOUTENIR LE FABLAB (don, adhésion, bénévolat)
+     Prochaine version : argument fiscal des dons, exemples d'usage des dons (À FOURNIR)
+========================== -->
+<section class="soutenir" id="soutenir" aria-labelledby="soutenir-titre">
+  <div class="soutenir__inner">
+    <h2 id="soutenir-titre">Soutenir le FabLab</h2>
+    <p class="soutenir__intro">Le FabLab est une association : vos adhésions, vos dons et votre temps nous aident à avancer et rendent le lieu accessible à tous.</p>
+    <ul class="soutenir__liste">
+      <li class="soutenir-carte soutenir-carte--violet">
+        <h3>Devenir membre</h3>
+        <p>Faites partie d'une communauté qui fabrique, répare et apprend ensemble, à Lannion.</p>
+        <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion" target="_blank" rel="noopener noreferrer" class="btn btn-secondaire lien-externe">Adhérer<span class="sr-only"> sur HelloAsso (nouvel onglet)</span></a>
+      </li>
+      <li class="soutenir-carte soutenir-carte--vert">
+        <h3>Faire un don</h3>
+        <p>Association d'intérêt général, le FabLab compte sur vos dons pour faire vivre l'atelier partagé et ses activités.</p>
+        <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion/formulaires/1" target="_blank" rel="noopener noreferrer" class="btn btn-principal lien-externe">Faire un don<span class="sr-only"> sur HelloAsso (nouvel onglet)</span></a>
+      </li>
+      <li class="soutenir-carte soutenir-carte--bleu">
+        <h3>Devenir bénévole</h3>
+        <p>Accueillir le public, animer un atelier, partager vos compétences : devenez FabManager.</p>
+        <a href="mailto:contact@fablab-lannion.org?subject=Devenir%20b%C3%A9n%C3%A9vole" class="btn btn-secondaire">Proposer votre aide<span class="sr-only"> par e-mail</span></a>
+      </li>
+    </ul>
   </div>
 </section>
-========================== -->  
 
-<!-- FOOTER -->
-<div id="footer"></div>
-<script>
-  fetch("Footer.html").then(r=>r.text()).then(d=>{document.getElementById("footer").innerHTML=d;});
-</script>
+</main>
+
+<!-- FOOTER : copie de modeles/footer.html (modèle), à reporter sur toutes les pages (grep -L 'class="footer"' *.html) -->
+<footer class="footer">
+  <div class="footer-bandeau">
+
+    <div class="footer-bloc footer-bloc--accent">
+      <h2 class="footer-titre">FabLab Lannion</h2>
+      <p>Espace collaboratif de fabrication, de médiation numérique et technique, de création et d'innovation.</p>
+      <p class="footer-statut">Association d'intérêt général</p>
+      <a href="https://www.helloasso.com/associations/ker-nel-fablab-lannion/formulaires/1" target="_blank" rel="noopener noreferrer" class="footer-don lien-externe">Faire un don<span class="sr-only"> sur HelloAsso (nouvel onglet)</span></a>
+    </div>
+
+    <nav class="footer-bloc footer-bloc--pages" aria-labelledby="footer-titre-nav">
+      <h2 id="footer-titre-nav" class="footer-titre">Pages du site</h2>
+      <ul class="footer-liste">
+        <li><a href="index.html" aria-current="page">Accueil</a></li>
+        <li><a href="actualites.html">Actualités</a></li>
+        <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="partenaires.html">Partenaires</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-bloc footer-bloc--web">
+      <h2 class="footer-titre">En ligne</h2>
+      <ul class="footer-liste">
+        <li><a href="contacts.html#framateam" class="lien-reseau lien-reseau--discussion">Discutons ! (Framateam)</a></li>
+        <li><a href="https://github.com/FablabLannion" target="_blank" rel="noopener noreferrer" class="lien-externe lien-reseau lien-reseau--github">Le FabLab sur GitHub<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://www.instagram.com/fablablannion" target="_blank" rel="noopener noreferrer" class="lien-externe lien-reseau lien-reseau--instagram"><span class="sr-only">Le FabLab sur </span>Instagram<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://www.facebook.com/fablablannion" target="_blank" rel="noopener noreferrer" class="lien-externe lien-reseau lien-reseau--facebook"><span class="sr-only">Le FabLab sur </span>Facebook<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://fr.linkedin.com/company/fablab-de-lannion" target="_blank" rel="noopener noreferrer" class="lien-externe lien-reseau lien-reseau--linkedin"><span class="sr-only">Le FabLab sur </span>LinkedIn<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://www.tiktok.com/@fablablannion" target="_blank" rel="noopener noreferrer" class="lien-externe lien-reseau lien-reseau--tiktok"><span class="sr-only">Le FabLab sur </span>TikTok<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="https://x.com/fablablannion" target="_blank" rel="noopener noreferrer" class="lien-externe lien-reseau lien-reseau--x"><span class="sr-only">Le FabLab sur </span>X (ex-Twitter)<span class="sr-only"> (nouvel onglet)</span></a></li>
+      </ul>
+    </div>
+
+    <div class="footer-bloc footer-bloc--contact">
+      <h2 class="footer-titre">Contact</h2>
+      <address>
+        6 rue du 73ème Territorial<br>22300 Lannion
+      </address>
+      <ul class="footer-liste">
+        <li><a href="tel:+33767892694">07 67 89 26 94</a></li>
+        <li><a href="mailto:contact@fablab-lannion.org">contact@fablab-lannion.org</a></li>
+        <li><a href="https://www.openstreetmap.org/?mlat=48.7286341&amp;mlon=-3.4629923#map=17/48.7286341/-3.4629923" target="_blank" rel="noopener noreferrer" class="lien-externe">Voir sur la carte (OpenStreetMap)<span class="sr-only"> (nouvel onglet)</span></a></li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="footer-bas">
+    <p>© 2026 FabLab Lannion</p>
+    <nav aria-label="Informations légales">
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales et données personnelles</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
 
 <!-- ── Planning cette semaine ── -->
 <script>
 (function(){
-  const COLORS = {
-    teal:'#1ABFBF', orange:'#F5A623', pink:'#E8366F',
-    violet:'#7B4FBF', green:'#3DA35D', navy:'#1a4f8a'
-  };
-  const DAY_SHORT = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
-
-  function mondayOf(date){
-    const d = new Date(date);
-    const dow = d.getDay();
-    d.setDate(d.getDate() - ((dow+6)%7));
-    d.setHours(0,0,0,0);
-    return d;
-  }
-
-  const MONTHS_MAP = {
+  // Couleurs autorisées : la classe .evt--<couleur> est mappée en CSS sur la charte
+  const COULEURS = ['teal','orange','pink','violet','green','navy'];
+  const JOURS = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+  const MOIS_COURTS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  const MOIS = {
     'Janvier':0,'Février':1,'Mars':2,'Avril':3,'Mai':4,'Juin':5,
     'Juillet':6,'Août':7,'Septembre':8,'Octobre':9,'Novembre':10,'Décembre':11
   };
+  const conteneur = document.getElementById('semaineEvents');
+
+  function el(tag, classe, texte){
+    const n = document.createElement(tag);
+    if (classe) n.className = classe;
+    if (texte !== undefined) n.textContent = texte;
+    return n;
+  }
+  function lundiDe(date){
+    const d = new Date(date);
+    d.setDate(d.getDate() - ((d.getDay()+6)%7));
+    d.setHours(0,0,0,0);
+    return d;
+  }
+  function iso(d){
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function message(texte, lien){
+    const p = el('p', 'semaine-vide', texte);
+    if (lien) {
+      p.append(' ');
+      const a = el('a', null, 'Consulter la page Actualités');
+      a.href = 'actualites.html';
+      p.append(a, '.');
+    }
+    conteneur.replaceChildren(p);
+  }
+  function carte(ev){
+    const li = el('li', 'semaine-event-card evt--' + (COULEURS.includes(ev.color) ? ev.color : 'teal'));
+    const date = el('time', 'semaine-event-date');
+    date.dateTime = iso(ev.date);
+    date.append(
+      el('span', 'jour', JOURS[ev.date.getDay()]),
+      el('span', 'num', String(ev.date.getDate())),
+      el('span', 'mois', MOIS_COURTS[ev.date.getMonth()])
+    );
+    const corps = el('div', 'semaine-event-body');
+    corps.append(el('h3', 'semaine-event-titre', ev.title || ''));
+    const horaire = ev.timeStart && ev.timeEnd ? ev.timeStart + ' – ' + ev.timeEnd
+      : ev.timeStart || ev.timeEnd || '';
+    if (horaire) corps.append(el('p', 'semaine-event-horaire', horaire));
+    li.append(date, corps);
+    return li;
+  }
 
   fetch('planning-data.json')
-    .then(r => { if(!r.ok) throw new Error('not found'); return r.json(); })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(data => {
-      const container = document.getElementById('semaineEvents');
-      container.innerHTML = '';
-      const today = new Date();
-      const monday = mondayOf(today);
-      const sunday = new Date(monday); sunday.setDate(monday.getDate()+6);
+      const [moisTxt, anneeTxt] = String(data.month || '').split(' ');
+      const mois = MOIS[moisTxt], annee = parseInt(anneeTxt, 10);
+      if (mois === undefined || isNaN(annee)) throw new Error('Mois invalide : ' + data.month);
 
-      const [monthStr, yearStr] = data.month.split(' ');
-      const planMonth = MONTHS_MAP[monthStr];
-      const planYear = parseInt(yearStr);
+      const lundi = lundiDe(new Date());
+      const lundiSuivant = new Date(lundi); lundiSuivant.setDate(lundi.getDate() + 7);
+      const aujourdhui = new Date(); aujourdhui.setHours(0,0,0,0);
 
-      const thisWeek = (data.events||[]).filter(ev => {
-        const evDate = new Date(planYear, planMonth, ev.day);
-        return evDate >= monday && evDate <= sunday;
-      }).sort((a,b) => a.day - b.day);
+      const evenements = (data.events || [])
+        .map(ev => Object.assign({}, ev, { date: new Date(annee, mois, ev.day) }))
+        .sort((a, b) => a.date - b.date);
 
-      if(thisWeek.length === 0){
-        container.innerHTML = '<div class="semaine-vide">Aucun événement cette semaine.</div>';
+      let liste = evenements.filter(ev => ev.date >= lundi && ev.date < lundiSuivant);
+      let intro = '';
+      if (liste.length === 0) {
+        liste = evenements.filter(ev => ev.date >= aujourdhui).slice(0, 3);
+        intro = 'Pas d’atelier programmé cette semaine. Prochains rendez-vous :';
+      }
+      if (liste.length === 0) {
+        message('Le programme des prochaines semaines n’est pas encore publié. Le FabLab reste ouvert aux horaires habituels.');
         return;
       }
-
-      thisWeek.forEach(ev => {
-        const evDate = new Date(planYear, planMonth, ev.day);
-        const dowIdx = evDate.getDay();
-        const color = COLORS[ev.color] || '#1ABFBF';
-        const horaire = ev.timeStart && ev.timeEnd ? `${ev.timeStart} – ${ev.timeEnd}`
-          : ev.timeStart || ev.timeEnd || '';
-        const card = document.createElement('div');
-        card.className = 'semaine-event-card';
-        card.style.background = color;
-        card.innerHTML = `
-          <div class="semaine-event-date">
-            <span class="num">${ev.day}</span>
-            <span class="jour">${DAY_SHORT[dowIdx]}</span>
-          </div>
-          <div class="semaine-event-body">
-            <div class="semaine-event-titre">${ev.emoji ? ev.emoji+' ' : ''}${ev.title}</div>
-            ${horaire ? `<div class="semaine-event-horaire">🕐 ${horaire}</div>` : ''}
-          </div>`;
-        container.appendChild(card);
-      });
+      const ul = el('ul', 'semaine-liste');
+      liste.forEach(ev => ul.append(carte(ev)));
+      conteneur.replaceChildren(...(intro ? [el('p', 'semaine-intro', intro)] : []), ul);
     })
-    .catch(() => {
-      document.getElementById('semaineEvents').innerHTML =
-        '<div class="semaine-vide">Planning non disponible.</div>';
+    .catch(err => {
+      console.error('Planning :', err);
+      message('Le planning n’a pas pu être chargé.', true);
     });
 })();
 </script>

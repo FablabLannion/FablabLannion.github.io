@@ -1,0 +1,189 @@
+/* =========================================================
+   Bandeau d'accueil (grande photo tirée au hasard) et sections de l'accueil
+   Chargé après style.css.
+========================================================= */
+
+/* ---------- Éléments communs du bandeau ---------- */
+.hero-surtitre {
+  font-family:var(--font-titres); font-weight:var(--graisse-titres, 700); font-size:1rem;
+  letter-spacing:0.04em; text-transform:uppercase; margin-bottom:0.75rem;
+}
+.hero-titre {
+  font-size:clamp(2.25rem, 6vw, 3.75rem); line-height:1.1;
+  margin-bottom:1.25rem; text-wrap:balance;
+}
+/* Coupure de ligne selon le sens : jamais au milieu d'un groupe tant qu'il tient */
+.hero-titre__groupe { display:inline-block; }
+.hero-accroche { font-size:clamp(1.1rem, 2.2vw, 1.3rem); line-height:1.6; max-width:34rem; margin-bottom:1.25rem; }
+
+.hero-mots {
+  list-style:none; display:flex; flex-wrap:wrap; gap:0.5rem; margin:0 0 1.5rem; padding:0;
+}
+.hero-mots li {
+  padding:0.25rem 0.6rem; border-radius:0.35rem; font-size:0.9rem; font-weight:500;
+  background:color-mix(in srgb, currentColor 12%, transparent); /* étiquette : ni contour ni pilule, pour ne pas ressembler à un bouton */
+}
+
+/* Badge « intérêt général » : texte foncé sur vert (charte : ✅) */
+.badge-rup {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  padding:0.45rem 1rem 0.45rem 0.6rem; margin-bottom:1.75rem;
+  border-radius:999px; background:var(--color-vert); color:var(--color-ardoise-950);
+  font-weight:700; font-size:0.95rem; line-height:1.3;
+}
+.badge-rup svg { width:1.3rem; height:1.3rem; flex:none; }
+
+.hero-actions { display:flex; flex-wrap:wrap; gap:0.75rem; }
+.hero-actions .btn { min-height:2.75rem; }
+.btn-principal { background:var(--color-violet-fonce); color:var(--color-blanc); } /* 7.48:1 */
+.btn-principal:hover { background:var(--color-violet); }
+.btn-secondaire { background:transparent; color:inherit; box-shadow:inset 0 0 0 2px currentColor; }
+.btn-secondaire:hover { box-shadow:inset 0 0 0 2px currentColor, 0 10px 30px rgba(0,0,0,.15); }
+.hero-actions .btn:focus-visible { outline:3px solid var(--focus-color); outline-offset:3px; }
+/* Mobile : bouton principal sur toute la largeur, Adhérer et Faire un don côte à côte (évite « Faire un don » seul sur sa ligne) */
+@media (max-width:37.5rem) {
+  .hero-actions { display:grid; grid-template-columns:1fr 1fr; }
+  .hero-actions .btn { padding-inline:1rem; }
+  .hero-actions .btn-principal { grid-column:1 / -1; }
+  /* Pastilles en 2 × 2 (évite « Réparation et réemploi » seule sous les trois autres) */
+  .hero-mots { display:grid; grid-template-columns:repeat(2, auto); justify-content:start; justify-items:start; }
+}
+
+/* ---------- Infos pratiques (commun) ---------- */
+.infos { padding-block:var(--espace-section); background:var(--bg); }
+.infos-grille {
+  width:var(--largeur-contenu); margin-inline:auto;
+  display:grid; gap:1.25rem;
+}
+.infos-carte {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:1.25rem;
+  padding:clamp(1.25rem, 4vw, 2rem);
+}
+.infos-carte h2 { font-size:1.5rem; margin-bottom:1rem; }
+.infos-horaires { display:grid; grid-template-columns:auto 1fr; gap:0.5rem 1.5rem; margin:0; }
+.infos-horaires dt { color:var(--text-2); }
+.infos-horaires dd { margin:0; font-weight:700; color:var(--heading); }
+.infos-horaires small { font-weight:400; color:var(--text-2); }
+.infos-carte p { margin-bottom:0.5rem; }
+.infos-carte a { color:var(--link); }
+@media (min-width:48rem) { .infos-grille { grid-template-columns:repeat(3, 1fr); } }
+.infos-carte address { font-style:normal; margin-bottom:0.5rem; }
+
+.infos-acces { margin-top:0.75rem; }
+.infos-acces summary { cursor:pointer; font-weight:700; color:var(--link); }
+.infos-acces summary:focus-visible { outline:3px solid var(--focus-color); outline-offset:3px; }
+.infos-acces ol { margin:0 0 0.5rem; padding-left:1.25rem; display:grid; gap:0.5rem; }
+.infos-acces p { margin-top:0.75rem; }
+
+/* =========================================================
+   BANDEAU — une grande photo, tirée au hasard
+========================================================= */
+.hero {
+  position:relative; isolation:isolate; overflow:hidden;
+  min-height:clamp(32rem, 82vh, 48rem);
+  display:flex; align-items:flex-end;
+  background:var(--color-ardoise-950); /* fond si l'image tarde */
+  color:var(--color-blanc);
+}
+.hero__fond {
+  position:absolute; inset:0; z-index:-2;
+  width:100%; height:100%; object-fit:cover; object-position:50% 50%;
+}
+.hero__fond.cadre-gauche { object-position:25% 50%; }
+.hero__fond.cadre-droite { object-position:75% 50%; }
+.hero__fond.cadre-haut   { object-position:50% 25%; }
+/* Voile : sombre derrière le texte uniquement (≥ 0.7 d'opacité sous le texte → contraste du blanc ≥ 6:1) */
+.hero::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  /* (Mobile : voile supprimé, voir plus bas) */
+  background:linear-gradient(to top, rgba(17,25,28,.94) 0%, rgba(17,25,28,.86) calc(100% - 14rem), rgba(17,25,28,.1) 100%);
+}
+.hero__inner {
+  width:var(--largeur-contenu); margin-inline:auto;
+  padding-block:13rem 4.5rem; /* ≥ 56rem seulement : sur mobile la photo est au-dessus, voir plus bas */
+}
+.hero__texte { max-width:38rem; }
+/* Titre réduit : « apprendre, ensemble » doit tenir sur une ligne dans la colonne de texte */
+.hero .hero-titre { color:var(--color-blanc); font-size:clamp(2rem, 5.5vw, 3rem); }
+.hero .hero-surtitre { color:var(--color-vert-clair); }
+.hero .hero-accroche,
+.hero .hero-mots { color:var(--color-ardoise-100); }
+.hero .btn-secondaire { color:var(--color-blanc); }
+
+.hero__credit {
+  position:absolute; right:0; bottom:0; margin:0; max-width:min(100%, 32rem);
+  padding:0.3rem 0.75rem; border-top-left-radius:0.5rem;
+  background:rgba(17,25,28,.8); color:var(--color-ardoise-100);
+  font-size:0.75rem; line-height:1.4;
+}
+.hero__credit a { color:var(--color-bleu-clair); }
+
+/* Mobile : photo entière (3:2, sans recadrage ni voile) au-dessus, texte dessous.
+   Le texte n'est plus sur la photo : fond et couleurs suivent le thème choisi.
+   Le crédit se cale en bas à droite de la photo (hauteur de la photo = 2/3 de la largeur du hero). */
+@media (max-width:55.99rem) {
+  /* padding-block:0 : la règle générale « section { padding-block } » de style.css laissait une bande sombre au-dessus de la photo */
+  .hero { container-type:inline-size; flex-direction:column; align-items:stretch; min-height:0; padding-block:0; }
+  .hero::before { display:none; }
+  .hero__fond {
+    position:static; order:-1; flex:none; z-index:auto;
+    height:auto; aspect-ratio:3 / 2;
+  }
+  .hero { background:var(--bg-alt); color:var(--text); }
+  .hero .hero-titre { color:var(--heading); }
+  .hero .hero-surtitre { color:var(--link); }
+  .hero .hero-accroche,
+  .hero .hero-mots { color:var(--text-2); }
+  .hero .btn-secondaire { color:inherit; }
+  .hero__inner { padding-block:1.75rem 3rem; }
+  .hero__credit { top:calc(100cqw * 2 / 3); bottom:auto; transform:translateY(-100%); }
+}
+
+@media (min-width:56rem) {
+  .hero { align-items:center; }
+  .hero::before {
+    background:linear-gradient(to right, rgba(17,25,28,.92) 0%, rgba(17,25,28,.82) 40%, rgba(17,25,28,.25) 70%, rgba(17,25,28,0) 100%);
+  }
+  .hero__inner { padding-block:4rem; }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .hero__fond { animation:fondu 0.6s ease-out; }
+  @keyframes fondu { from { opacity:0; } to { opacity:1; } }
+}
+
+/* =========================================================
+   RYTHME DES FONDS DE SECTION
+   hero → infos (neutre) → ateliers (teinte 1) → semaine (teinte 2)
+   → services (accent) → footer (neutre).
+   Classes section-fond--* et variables : style.css (communes à toutes les pages).
+========================================================= */
+/* Seuls les textes posés directement sur l'accent passent en clair ;
+   les cartes gardent leur fond et leurs couleurs propres. */
+.section-fond--accent .services-title p { color:var(--text-sur-accent); }
+.section-fond--accent .service-card { border-color:transparent; }
+
+/* ---------- Soutenir le FabLab (commun) ----------
+   Fond neutre : la section services au-dessus est violette, le footer en dessous a son bloc bleu. */
+.soutenir { padding-block:var(--espace-section); background:var(--bg); }
+.soutenir__inner { width:var(--largeur-contenu); margin-inline:auto; }
+.soutenir__inner h2 { text-align:center; }
+.soutenir__intro { text-align:center; color:var(--text-2); margin:0.75rem auto 2rem; max-width:40rem; }
+.soutenir__liste { list-style:none; margin:0; padding:0; display:grid; gap:1.25rem; }
+.soutenir-carte {
+  display:flex; flex-direction:column; gap:0.75rem;
+  background:var(--bg-card); border:1px solid var(--border); border-radius:1.25rem;
+  padding:clamp(1.25rem, 4vw, 2rem); padding-top:calc(clamp(1.25rem, 4vw, 2rem) + 0.375rem);
+  /* Bande décorative aux couleurs du logo, comme les blocs du footer */
+  box-shadow:inset 0 0.375rem 0 var(--soutenir-bande);
+}
+.soutenir-carte--violet { --soutenir-bande:var(--color-violet); }
+.soutenir-carte--vert   { --soutenir-bande:var(--color-vert); }
+.soutenir-carte--bleu   { --soutenir-bande:var(--color-bleu); }
+.soutenir-carte h3 { font-size:1.375rem; margin:0; line-height:1.3; }
+.soutenir-carte p { margin:0; color:var(--text-2); }
+.soutenir-carte a:not(.btn) { color:var(--link); text-decoration:underline; text-underline-offset:0.15em; }
+/* Bouton calé en bas de la carte, pour aligner les trois boutons en desktop */
+.soutenir-carte .btn { margin-top:auto; align-self:flex-start; min-height:2.75rem; }
+.soutenir-carte a:focus-visible { outline:3px solid var(--focus-color); outline-offset:3px; }
+@media (min-width:48rem) { .soutenir__liste { grid-template-columns:repeat(3, 1fr); } }

@@ -1,0 +1,23 @@
+# FabLab Lannion
+
+> Le FabLab de Lannion est un atelier associatif de fabrication numérique, ouvert à toutes et à tous : impression 3D, découpe laser, électronique, réparation et réemploi, avec des bénévoles pour accompagner. Il est porté par l'association KER NEL (loi 1901, d'intérêt général), à Lannion (Côtes-d'Armor).
+
+- Adresse : 6 rue du 73ème Territorial, 22300 Lannion
+- Atelier libre : mercredi 18h00–23h00, vendredi 12h30–17h30, samedi 9h30–12h30 (en autonomie)
+- Contact : contact@fablab-lannion.org, 07 67 89 26 94
+- Adhésion et dons : https://www.helloasso.com/associations/ker-nel-fablab-lannion
+
+## Pages principales
+
+- [Accueil](https://www.fablab-lannion.org/): présentation, ateliers, horaires et accès
+- [Actualités](https://www.fablab-lannion.org/actualites.html): planning du mois (ateliers, clubs, événements)
+- [Tarifs](https://www.fablab-lannion.org/tarifs.html): adhésion et tarifs des machines
+- [Club 3D](https://www.fablab-lannion.org/club-3d.html): modélisation et impression 3D, le vendredi soir
+- [Club robotique](https://www.fablab-lannion.org/club-robotique.html): pour les 11–14 ans, le mercredi après-midi
+
+## Optional
+
+- [Partenaires](https://www.fablab-lannion.org/partenaires.html)
+- [Contacts](https://www.fablab-lannion.org/contacts.html)
+- [Mentions légales](https://www.fablab-lannion.org/mentions-legales.html)
+- [Code source sur GitHub](https://github.com/FablabLannion)

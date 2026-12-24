@@ -1,158 +1,230 @@
 /* =========================================================
-   FABLAB LANNION — THÈME UNIQUE AVEC VARIABLES CSS
-   Comme GitHub : data-theme="dark" | data-theme="light"
-   + @media prefers-color-scheme pour le défaut système
+   FABLAB LANNION — VARIABLES CSS
+   1. Palette de la charte (--color-*) : seule source de couleurs.
+   2. Variables de rôle (--bg, --text, --link, --focus-color…)
+      par thème : data-theme="dark" | data-theme="light"
+      (posé par navbar.js) + prefers-color-scheme si pas de JS.
+   Contrastes WCAG calculés (texte ≥ 4.5:1, UI/focus ≥ 3:1) :
+   voir ../fablab-context/charte-graphique.md.
 ========================================================= */
 
-/* ── Variables thème sombre (défaut) ── */
+/* ── 1. Palette ── */
+:root {
+  /* Couleurs du logo (charte) */
+  --color-violet:  #9e4ba8;
+  --color-bleu:    #3b89a8;
+  --color-ardoise: #394c53;
+  --color-vert:    #73a841;
+
+  /* Déclinaisons pour le texte (validées en contraste) */
+  --color-violet-fonce: #7e3888; /* texte/fond sur clair, blanc dessus 7.48:1 */
+  --color-violet-clair: #cf8fd8; /* texte sur fond sombre */
+  --color-violet-50:    #f6eef7;
+  --color-violet-200:   #e2c9e6;
+  --color-bleu-fonce:   #2b6c86; /* texte bleu sur fond clair 5.85:1 */
+  --color-bleu-clair:   #6fb6d3; /* liens sur fond sombre 7.89:1 */
+  --color-vert-clair:   #a8d27e; /* texte vert sur ardoise 5.22:1 */
+  /* Teintes de fond de section (dérivées de la charte) */
+  --color-bleu-50:      #e8f3f7;
+  --color-vert-50:      #e9f4df;
+  --color-bleu-950:     #0f2530;
+  --color-vert-950:     #15230f;
+  --color-violet-900:   #4a1f52;
+
+  /* Neutres dérivés de l'ardoise */
+  --color-blanc:       #ffffff;
+  --color-ardoise-50:  #f3f6f7;
+  --color-ardoise-100: #e9eff1;
+  --color-ardoise-200: #d5dfe2;
+  --color-ardoise-300: #c5d1d5;
+  --color-ardoise-400: #adbcc1;
+  --color-ardoise-500: #9aabb1;
+  --color-ardoise-600: #56676d;
+  --color-ardoise-700: #4f6168;
+  --color-ardoise-850: #1d292d;
+  --color-ardoise-900: #172225;
+  --color-ardoise-950: #11191c;
+
+  /* Polices : seules variables à utiliser (jamais de font-family en dur).
+     Valeurs par défaut = police système ; fonts.css peut les surcharger. */
+  --font-systeme: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-titres: var(--font-systeme);
+  --font-texte: var(--font-systeme);
+  --espacement-titres: normal; /* fonts.css l'ajuste à la police choisie */
+
+  /* Rythme vertical et marges latérales communs à toutes les sections */
+  --espace-section: clamp(3rem, 7vw, 5rem);
+  --gouttiere: 1rem; /* marge latérale minimale, à toutes les largeurs */
+  --largeur-max: 81.25rem;
+  /* largeur commune de toutes les sections : bord gauche aligné partout */
+  --largeur-contenu: min(90%, 100% - 2 * var(--gouttiere), var(--largeur-max));
+  /* largeur max du texte courant (≈ 75-80 caractères par ligne, WCAG 1.4.8) */
+  --largeur-lecture: 45rem;
+  --hauteur-navbar: 5.3rem;
+  /* Espace entre la barre de navigation et le h1 : commun à toutes les pages
+     (évite que le titre « saute » quand on passe d'une page à l'autre) */
+  --marge-haut-page: 6.25rem;
+}
+
+/* ── 2a. Thème sombre (défaut) ── */
 :root,
 [data-theme="dark"] {
-  --bg:          #050816;
-  --bg-alt:      #0b1120;
-  --bg-card:     rgba(255,255,255,0.04);
-  --bg-card-2:   rgba(255,255,255,0.05);
-  --border:      rgba(255,255,255,0.08);
-  --border-2:    rgba(255,255,255,0.06);
-  --text:        #e2e8f0;
-  --text-2:      #b4c2d4;
-  --text-3:      #94a3b8;
-  --text-muted:  #64748b;
-  --heading:     #ffffff;
-  --link:        #60a5fa;
-  --navbar-bg:   rgba(5,8,22,0.65);
-  --navbar-menu: rgba(5,8,22,0.97);
-  --footer-bg:   #050816;
-  --footer-border: rgba(255,255,255,0.08);
-  --scrollbar-track: #050816;
-  --scrollbar-thumb: #1e3a8a;
-  --machine-img-bg: #111827;
-  --machine-img-border: rgba(255,255,255,0.08);
-  --portfolio-bg: #0b1120;
-  --services-bg: #050816;
+  --bg:          var(--color-ardoise-950);
+  --bg-alt:      var(--color-ardoise-900);
+  --bg-card:     var(--color-ardoise-850);
+  --bg-card-2:   var(--color-ardoise-900);
+  --border:      rgba(255,255,255,0.12);
+  --border-2:    rgba(255,255,255,0.08);
+  --text:        var(--color-ardoise-100);  /* 15.3:1 */
+  --text-2:      var(--color-ardoise-300);  /* 10.4:1 sur bg-alt */
+  --text-3:      var(--color-ardoise-400);  /* 7.6:1 sur carte */
+  --text-muted:  var(--color-ardoise-500);  /* 6.3:1 sur carte */
+  --heading:     var(--color-blanc);
+  --link:        var(--color-bleu-clair);   /* 6.6:1 sur carte */
+  --navbar-bg:   rgba(17,25,28,0.85);
+  --navbar-menu: rgba(17,25,28,0.97);
+  --footer-bg:   var(--color-ardoise-950);
+  --footer-border: rgba(255,255,255,0.12);
+  --scrollbar-track: var(--color-ardoise-950);
+  --scrollbar-thumb: var(--color-ardoise);
+  --machine-img-bg: var(--color-ardoise-900);
+  --machine-img-border: rgba(255,255,255,0.12);
+  --services-bg: var(--color-ardoise-950);
   --tarif-header-bg: rgba(255,255,255,0.05);
   --tarif-note-bg: rgba(255,255,255,0.03);
-  --tarif-note-border: rgba(255,255,255,0.06);
+  --tarif-note-border: rgba(255,255,255,0.08);
   --tarif-note-color: var(--text-2);
-  --adhesion-cta-bg: linear-gradient(to right,#60a5fa,#2563eb);
-  --adhesion-cta-shadow: rgba(37,99,235,0.4);
-  --prix-color: linear-gradient(to right,#fff,#60a5fa);
-  --prix-fill: transparent;
-  --focus-color: #60a5fa;
-  --hero-gradient: rgba(5,8,22,0.75), rgba(5,8,22,0.85);
-  --hero-tarifs: rgba(5,8,22,0.8), rgba(5,8,22,0.9);
-  --h1-gradient: linear-gradient(to right,#ffffff,#60a5fa);
-  --blog-date-gradient: linear-gradient(to bottom,#fff,#60a5fa);
+  --adhesion-cta-bg: var(--color-violet-fonce); /* blanc dessus 7.48:1 */
+  --focus-color: var(--color-vert);           /* 5.3:1 sur carte */
+  --blog-date-gradient: linear-gradient(to bottom, var(--color-blanc), var(--color-bleu-clair));
   --blog-date-fill: transparent;
-  --blog-month-color: #b4c2d4;
-  --blog-link: #60a5fa;
-  --card-hover-border: rgba(96,165,250,0.4);
-  --card-hover-shadow: rgba(37,99,235,0.15);
-  /* Toggle */
-  --pill-track-bg: #0d1f3c;
-  --pill-track-border: #1e3a5f;
-  --pill-thumb-bg: #0079c9;
-  --pill-thumb-x: 0px;
-  --pill-icon: "🌙";
+  --blog-month-color: var(--text-2);
+  --blog-link: var(--color-bleu-clair);
+  --card-hover-border: rgba(111,182,211,0.4);
+  --card-hover-shadow: rgba(59,137,168,0.15);
+  /* Bascule de thème */
+  --pill-track-bg: var(--color-ardoise-900);
+  --pill-track-border: var(--color-bleu);     /* 4.1:1 */
+  --pill-thumb-bg: var(--color-bleu);
+  --icone-service:    var(--color-violet-clair);  /* 6.6:1 sur la pastille */
+  --icone-service-bg: var(--color-ardoise-900);
+  /* Fonds de section rythmés (accueil). Ratios sur chaque fond : */
+  --bg-section-teinte-1: var(--color-bleu-950);   /* text 13.6, text-2 10.1, text-3 8.1, muted 6.7, link 7.0, focus 5.6:1 */
+  --bg-section-teinte-2: var(--color-vert-950);   /* text 14.1, text-2 10.5, text-3 8.4, muted 6.9, link 7.3, focus 5.8:1 */
+  --bg-section-accent:   var(--color-violet-900); /* blanc dessus 13:1 */
+  --text-sur-accent:     var(--color-blanc);
+  --focus-sur-accent:    var(--color-blanc);      /* 13:1 */
+  /* Repères de couleur par famille de machines (tarifs) : décoratifs, le titre nomme la famille */
+  --famille-decoupe: var(--color-violet-clair);
+  --famille-textile: var(--color-vert);
+  --famille-3d:      var(--color-bleu-clair);
 }
 
-/* ── Variables thème clair ── */
+/* ── 2b. Thème clair ──
+   ⚠ Bloc dupliqué dans le @media ci-dessous : garder les deux identiques. */
 [data-theme="light"] {
-  --bg:          #ffffff;
-  --bg-alt:      #f9fafb;
-  --bg-card:     #ffffff;
-  --bg-card-2:   #f3f4f6;
-  --border:      #e5e7eb;
-  --border-2:    #f3f4f6;
-  --text:        #111827;
-  --text-2:      #374151;
-  --text-3:      #6b7280;
-  --text-muted:  #6b7280;
-  --heading:     #111827;
-  --link:        #2563eb;
-  --navbar-bg:   rgba(255,255,255,0.88);
+  --bg:          var(--color-blanc);
+  --bg-alt:      var(--color-ardoise-50);
+  --bg-card:     var(--color-blanc);
+  --bg-card-2:   var(--color-ardoise-50);
+  --border:      var(--color-ardoise-200);
+  --border-2:    var(--color-ardoise-100);
+  --text:        var(--color-ardoise);      /* 9:1 */
+  --text-2:      var(--color-ardoise);
+  --text-3:      var(--color-ardoise-700);  /* 5.6:1 sur ardoise-100 */
+  --text-muted:  var(--color-ardoise-600);  /* 5.4:1 sur bg-alt */
+  --heading:     var(--color-ardoise);
+  --link:        var(--color-violet);       /* 4.8:1 sur bg-alt */
+  --navbar-bg:   rgba(255,255,255,0.9);
   --navbar-menu: rgba(255,255,255,0.97);
-  --footer-bg:   #f9fafb;
-  --footer-border: #e5e7eb;
-  --scrollbar-track: #f3f4f6;
-  --scrollbar-thumb: #d1d5db;
-  --machine-img-bg: #f3f4f6;
-  --machine-img-border: #e5e7eb;
-  --portfolio-bg: #f9fafb;
-  --services-bg: #f9fafb;
-  --tarif-header-bg: #f3f4f6;
-  --tarif-note-bg: #eff6ff;
-  --tarif-note-border: #bfdbfe;
-  --tarif-note-color: #1d4ed8;
-  --adhesion-cta-bg: #111827;
-  --adhesion-cta-shadow: rgba(17,24,39,0.18);
-  --prix-color: #2563eb;
-  --prix-fill: #2563eb;
-  --focus-color: #2563eb;
-  --hero-gradient: rgba(255,255,255,0.72), rgba(255,255,255,0.2);
-  --hero-tarifs: rgba(255,255,255,0.70), rgba(255,255,255,0.80);
-  --h1-gradient: none;
+  --footer-bg:   var(--color-ardoise-50);
+  --footer-border: var(--color-ardoise-200);
+  --scrollbar-track: var(--color-ardoise-50);
+  --scrollbar-thumb: var(--color-ardoise-400);
+  --machine-img-bg: var(--color-ardoise-50);
+  --machine-img-border: var(--color-ardoise-200);
+  --services-bg: var(--color-ardoise-50);
+  --tarif-header-bg: var(--color-ardoise-100);
+  --tarif-note-bg: var(--color-violet-50);
+  --tarif-note-border: var(--color-violet-200);
+  --tarif-note-color: var(--color-violet-fonce); /* 6.6:1 */
+  --adhesion-cta-bg: var(--color-violet-fonce);
+  --focus-color: var(--color-bleu);           /* 3.6:1 sur bg-alt */
   --blog-date-gradient: none;
-  --blog-date-fill: #111827;
-  --blog-month-color: #6b7280;
-  --blog-link: #2563eb;
-  --card-hover-border: #bfdbfe;
-  --card-hover-shadow: rgba(37,99,235,0.10);
-  /* Toggle */
-  --pill-track-bg: #fff3d6;
-  --pill-track-border: #f6c640;
-  --pill-thumb-bg: #f6a800;
-  --pill-thumb-x: 30px;
-  --pill-icon: "☀️";
+  --blog-date-fill: var(--color-ardoise);
+  --blog-month-color: var(--color-ardoise-600);
+  --blog-link: var(--color-violet);
+  --card-hover-border: var(--color-violet-200);
+  --card-hover-shadow: rgba(158,75,168,0.12);
+  /* Bascule de thème */
+  --pill-track-bg: var(--color-ardoise-50);
+  --pill-track-border: var(--color-bleu);     /* 3.6:1 */
+  --pill-thumb-bg: var(--color-violet);
+  --icone-service:    var(--color-violet-fonce); /* 6.6:1 sur la pastille */
+  --icone-service-bg: var(--color-violet-50);
+  /* Fonds de section rythmés (accueil). Ratios sur chaque fond : */
+  --bg-section-teinte-1: var(--color-bleu-50);    /* text 8.0, text-3 5.7, muted 5.2, link 4.6, focus 3.5:1 */
+  --bg-section-teinte-2: var(--color-vert-50);    /* text 7.9, text-3 5.7, muted 5.2, link 4.6, focus 3.5:1 */
+  --bg-section-accent:   var(--color-violet-fonce); /* blanc dessus 7.48:1 */
+  --text-sur-accent:     var(--color-blanc);
+  --focus-sur-accent:    var(--color-blanc);      /* 7.48:1 */
+  /* Repères de couleur par famille de machines (tarifs) : décoratifs, le titre nomme la famille */
+  --famille-decoupe: var(--color-violet);
+  --famille-textile: var(--color-vert);
+  --famille-3d:      var(--color-bleu);
 }
 
-/* ── Si pas de data-theme ET préférence système = light ── */
+/* ── Sans JS : pas de data-theme ET préférence système = clair ── */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
-    --bg:          #ffffff;
-    --bg-alt:      #f9fafb;
-    --bg-card:     #ffffff;
-    --bg-card-2:   #f3f4f6;
-    --border:      #e5e7eb;
-    --border-2:    #f3f4f6;
-    --text:        #111827;
-    --text-2:      #374151;
-    --text-3:      #6b7280;
-    --text-muted:  #6b7280;
-    --heading:     #111827;
-    --link:        #2563eb;
-    --navbar-bg:   rgba(255,255,255,0.88);
+    --bg:          var(--color-blanc);
+    --bg-alt:      var(--color-ardoise-50);
+    --bg-card:     var(--color-blanc);
+    --bg-card-2:   var(--color-ardoise-50);
+    --border:      var(--color-ardoise-200);
+    --border-2:    var(--color-ardoise-100);
+    --text:        var(--color-ardoise);
+    --text-2:      var(--color-ardoise);
+    --text-3:      var(--color-ardoise-700);
+    --text-muted:  var(--color-ardoise-600);
+    --heading:     var(--color-ardoise);
+    --link:        var(--color-violet);
+    --navbar-bg:   rgba(255,255,255,0.9);
     --navbar-menu: rgba(255,255,255,0.97);
-    --footer-bg:   #f9fafb;
-    --footer-border: #e5e7eb;
-    --scrollbar-track: #f3f4f6;
-    --scrollbar-thumb: #d1d5db;
-    --machine-img-bg: #f3f4f6;
-    --machine-img-border: #e5e7eb;
-    --portfolio-bg: #f9fafb;
-    --services-bg: #f9fafb;
-    --tarif-header-bg: #f3f4f6;
-    --tarif-note-bg: #eff6ff;
-    --tarif-note-border: #bfdbfe;
-    --tarif-note-color: #1d4ed8;
-    --adhesion-cta-bg: #111827;
-    --adhesion-cta-shadow: rgba(17,24,39,0.18);
-    --prix-color: #2563eb;
-    --prix-fill: #2563eb;
-    --focus-color: #2563eb;
-    --hero-gradient: rgba(255,255,255,0.72), rgba(255,255,255,0.2);
-    --hero-tarifs: rgba(255,255,255,0.70), rgba(255,255,255,0.80);
-    --h1-gradient: none;
+    --footer-bg:   var(--color-ardoise-50);
+    --footer-border: var(--color-ardoise-200);
+    --scrollbar-track: var(--color-ardoise-50);
+    --scrollbar-thumb: var(--color-ardoise-400);
+    --machine-img-bg: var(--color-ardoise-50);
+    --machine-img-border: var(--color-ardoise-200);
+    --services-bg: var(--color-ardoise-50);
+    --tarif-header-bg: var(--color-ardoise-100);
+    --tarif-note-bg: var(--color-violet-50);
+    --tarif-note-border: var(--color-violet-200);
+    --tarif-note-color: var(--color-violet-fonce);
+    --adhesion-cta-bg: var(--color-violet-fonce);
+    --focus-color: var(--color-bleu);
     --blog-date-gradient: none;
-    --blog-date-fill: #111827;
-    --blog-month-color: #6b7280;
-    --blog-link: #2563eb;
-    --card-hover-border: #bfdbfe;
-    --card-hover-shadow: rgba(37,99,235,0.10);
-    --pill-track-bg: #fff3d6;
-    --pill-track-border: #f6c640;
-    --pill-thumb-bg: #f6a800;
-    --pill-thumb-x: 30px;
-    --pill-icon: "☀️";
+    --blog-date-fill: var(--color-ardoise);
+    --blog-month-color: var(--color-ardoise-600);
+    --blog-link: var(--color-violet);
+    --card-hover-border: var(--color-violet-200);
+    --card-hover-shadow: rgba(158,75,168,0.12);
+    --pill-track-bg: var(--color-ardoise-50);
+    --pill-track-border: var(--color-bleu);
+    --pill-thumb-bg: var(--color-violet);
+    --icone-service:    var(--color-violet-fonce);
+    --icone-service-bg: var(--color-violet-50);
+    /* Fonds de section rythmés (accueil). Ratios sur chaque fond : */
+    --bg-section-teinte-1: var(--color-bleu-50);    /* text 8.0, text-3 5.7, muted 5.2, link 4.6, focus 3.5:1 */
+    --bg-section-teinte-2: var(--color-vert-50);    /* text 7.9, text-3 5.7, muted 5.2, link 4.6, focus 3.5:1 */
+    --bg-section-accent:   var(--color-violet-fonce); /* blanc dessus 7.48:1 */
+    --text-sur-accent:     var(--color-blanc);
+    --focus-sur-accent:    var(--color-blanc);      /* 7.48:1 */
+    /* Repères de couleur par famille de machines (tarifs) : décoratifs, le titre nomme la famille */
+    --famille-decoupe: var(--color-violet);
+    --famille-textile: var(--color-vert);
+    --famille-3d:      var(--color-bleu);
   }
 }
 
@@ -161,10 +233,11 @@
 ========================================================= */
 
 * { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+html { scroll-behavior:smooth; scroll-padding-top:calc(var(--hauteur-navbar) + 1rem); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-texte);
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
@@ -178,13 +251,42 @@ body {
    GLOBAL
 ========================================================= */
 
-.container { width:90%; max-width:1300px; margin:auto; }
-section { padding:120px 0; }
+.container { width:var(--largeur-contenu); margin:auto; }
+section { padding-block:var(--espace-section); }
 
-h1 { font-size:60px; line-height:1; font-weight:800; letter-spacing:-3px; color:var(--heading); }
-h2 { font-size:48px; line-height:1.1; font-weight:700; letter-spacing:-2px; color:var(--heading); }
-h3 { font-size:24px; margin-bottom:10px; color:var(--heading); }
-p  { color:var(--text-3); font-size:18px; font-weight:400; }
+/* Texte réservé aux lecteurs d'écran */
+.sr-only {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+
+/* Lien d'évitement : premier élément focusable, visible au focus */
+.lien-evitement {
+  position:absolute; top:0; left:var(--gouttiere); z-index:2000;
+  transform:translateY(-120%);
+  padding:0.75rem 1.25rem; border-radius:0 0 0.5rem 0.5rem;
+  background:var(--color-violet-fonce); color:var(--color-blanc); /* 7.48:1 */
+  font-weight:600; text-decoration:none;
+}
+.lien-evitement:focus { transform:translateY(0); }
+
+/* Lien vers un site externe (nouvel onglet) : icône décorative, non lue.
+   Boîte inline vide (pas inline-block) : aucune opportunité de coupure
+   avant l'icône, qui reste collée au dernier mot. */
+.lien-externe::after {
+  content:""; display:inline; padding-left:0.75em; margin-left:0.3em;
+  background:currentColor;
+  -webkit-mask:url("image/icone-externe.svg") center / contain no-repeat;
+  mask:url("image/icone-externe.svg") center / contain no-repeat;
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-titres); font-weight: var(--graisse-titres, 700); }
+/* Les contrôles de formulaire n'héritent pas de la police par défaut */
+button, input, select, textarea { font: inherit; }
+h1 { font-size:3.75rem; line-height:1; letter-spacing:var(--espacement-titres); color:var(--heading); }
+h2 { font-size:3rem; line-height:1.1; letter-spacing:var(--espacement-titres); color:var(--heading); }
+h3 { font-size:1.5rem; margin-bottom:10px; color:var(--heading); }
+p  { color:var(--text-3); font-size:1.125rem; font-weight:400; }
 
 /* =========================================================
    NAVBAR
@@ -199,22 +301,29 @@ p  { color:var(--text-3); font-size:18px; font-weight:400; }
 }
 
 .navbar-container {
-  width:90%; max-width:1300px; margin:auto;
+  width:var(--largeur-contenu); margin:auto;
   height:85px; display:flex; align-items:center; justify-content:space-between;
 }
 
-.logo {
-  font-size:24px; font-weight:800; color:var(--heading);
-  text-decoration:none; display:flex; align-items:center; gap:12px;
-}
-.logo-img { width:40px; height:40px; object-fit:contain; }
+.logo { display:flex; align-items:center; border-radius:6px; color:inherit; text-decoration:none; } /* pas le bleu/soulignement par défaut des liens */
+.logo:focus-visible { outline:2px solid var(--focus-color); outline-offset:3px; }
+/* Logo horizontal (texte inclus dans l'image) : une version par thème, l'autre masquée (donc non lue) */
+/* Le texte du logo est ~2 px sous le centre de l'image : on le remonte pour l'aligner sur les liens du menu */
+.logo-img { height:2.5rem; width:auto; transform:translateY(-0.125rem); }
+.logo { margin-right:1.5rem; }
+.logo-img--sombre,
+[data-theme="dark"] .logo-img--clair { display:none; }
+[data-theme="dark"] .logo-img--sombre { display:block; }
 
-.nav-links { display:flex; gap:35px; }
+.nav-links { display:flex; gap:clamp(0.75rem,2vw,2.1875rem); }
+.nav-links a { white-space:nowrap; }
+.logo { flex-shrink:0; }
 .nav-links a {
-  color:var(--text-2); text-decoration:none; font-size:16px; font-weight:500;
+  color:var(--text-2); text-decoration:none; font-size:1rem; font-weight:500;
   transition:0.3s; border-radius:6px; padding:4px 6px;
 }
 .nav-links a:hover { color:var(--heading); }
+.nav-links a[aria-current="page"] { color:var(--heading); text-decoration:underline; text-underline-offset:0.35em; text-decoration-thickness:2px; }
 .nav-links a:focus-visible { outline:2px solid var(--focus-color); outline-offset:3px; }
 
 .navbar-right { display:flex; align-items:center; gap:14px; }
@@ -238,37 +347,11 @@ p  { color:var(--text-3); font-size:18px; font-weight:400; }
 
 button, .btn {
   border:none; outline:none; padding:14px 28px; border-radius:999px;
-  cursor:pointer; font-size:16px; font-weight:600; transition:all .3s ease;
+  cursor:pointer; font-size:1rem; font-weight:600; transition:all .3s ease;
   display:inline-block; text-decoration:none; text-align:center;
 }
 .btn { background:var(--heading); color:var(--bg); }
 .btn:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(0,0,0,.15); }
-
-/* =========================================================
-   PRÉSENTATION
-========================================================= */
-
-.présentation {
-  min-height:100vh; position:relative; overflow:hidden;
-  background: linear-gradient(var(--hero-gradient)), url("image/background.png");
-  background-size:cover; background-position:center; background-repeat:no-repeat;
-  display:flex; align-items:center; justify-content:center; text-align:center;
-}
-.présentation-container {
-  width:100%; position:relative; z-index:2;
-  display:flex; flex-direction:column; justify-content:center; align-items:center;
-}
-.présentation-container > div:first-child {
-  display:flex; flex-direction:column; align-items:center;
-}
-.présentation h2 {
-  font-size:84px; margin-bottom:25px;
-  background: var(--h1-gradient);
-  background-clip:text; -webkit-background-clip:text;
-  -webkit-text-fill-color: var(--blog-date-fill);
-  color: var(--heading);
-}
-.présentation p { max-width:800px; margin-bottom:20px; font-size:20px; color:var(--text-2); }
 
 .buttons {
   display:flex; justify-content:center; align-items:center;
@@ -280,11 +363,11 @@ button, .btn {
 ========================================================= */
 
 .horaires {
-  width:360px; background:var(--bg-card);
+  width:min(100%, 22.5rem); background:var(--bg-card);
   border:1px solid var(--border); backdrop-filter:blur(20px);
-  border-radius:30px; padding:35px; box-shadow:0 10px 40px rgba(0,0,0,0.15);
+  border-radius:30px; padding:clamp(1.25rem, 5vw, 2.2rem); box-shadow:0 10px 40px rgba(0,0,0,0.15);
 }
-.horaires h3 { margin-bottom:25px; font-size:28px; }
+.horaires h3 { margin-bottom:25px; font-size:1.75rem; }
 .horaire-item { display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--border); }
 .horaire-item:last-child { border:none; }
 .horaire-item span { color:var(--text-3); }
@@ -294,28 +377,30 @@ button, .btn {
    SERVICES
 ========================================================= */
 
-.services-section { padding:120px 0; text-align:center; background:var(--services-bg); }
-.services-title { margin-bottom:70px; }
-.services-title h2 { font-size:48px; margin-bottom:15px; }
+.services-section { text-align:center; background:var(--services-bg); }
+.services-title { width:var(--largeur-contenu); margin:0 auto 2.5rem; }
+.services-title h2 { font-size:3rem; margin-bottom:15px; }
 .services-title p { color:var(--text-3); }
 
 .services-grid {
-  width:90%; max-width:1200px; margin:auto;
-  display:grid; grid-template-columns:repeat(4,1fr); gap:30px;
+  width:var(--largeur-contenu); margin:auto;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem;
 }
 .service-card {
+  text-align:left; /* texte long : aligné à gauche, plus lisible que centré */
   background:var(--bg-card); border:1px solid var(--border);
-  border-radius:30px; overflow:hidden; transition:0.4s;
+  border-radius:30px; overflow:hidden;
 }
-.service-card:hover {
-  transform:translateY(-10px);
-  border-color:var(--card-hover-border);
-  box-shadow:0 15px 50px var(--card-hover-shadow);
+/* Pas d'effet au survol : la carte n'est pas cliquable (ne pas suggérer une interaction) */
+/* Icône décorative : SVG inline en fill="currentColor", colorée par variable de la charte */
+.service-icone {
+  display:flex; align-items:center; justify-content:center;
+  width:6.5rem; height:6.5rem; margin:2rem auto 0;
+  border-radius:50%; background:var(--icone-service-bg); color:var(--icone-service);
 }
-.service-img { width:100%; height:200px; overflow:hidden; }
-.service-img img { width:100%; height:100%; object-fit:cover; }
-.service-card h3 { margin-top:20px; }
-.service-card p { padding:0 20px 30px; font-size:16px; color:var(--text-3); }
+.service-icone-svg { width:4rem; height:4rem; }
+.service-card h3 { margin-top:1.25rem; padding-inline:1.25rem; line-height:1.3; }
+.service-card p { padding:0 1.25rem 1.875rem; font-size:1rem; color:var(--text-3); }
 
 /* =========================================================
    MACHINES
@@ -324,7 +409,7 @@ button, .btn {
 .machines-section { position:relative; background:var(--bg); }
 .section-title {
   text-align:center; display:flex; flex-direction:column;
-  align-items:center; max-width:700px; margin:0 auto 70px auto;
+  align-items:center; max-width:var(--largeur-lecture); margin:0 auto 70px auto;
 }
 .section-title h2 { margin-bottom:15px; }
 .section-title h2, .section-title p { text-align:center; margin-left:auto; margin-right:auto; }
@@ -361,47 +446,113 @@ button, .btn {
 .machine-image img { width:100%; height:100%; object-fit:cover; }
 
 /* =========================================================
-   PROJECTS / SLIDER
+   PARTENAIRES
+   La page réutilise le gabarit de Tarifs (.tarifs, .tarifs-section,
+   .tarifs-sommaire, .tarifs-suite, .tarifs-bouton) : seules les cartes sont propres.
 ========================================================= */
 
-.PROJETS { padding-bottom:60px; text-align:center; background:var(--bg); }
-.projets-header { margin-bottom:60px; }
-.projets-header p { margin-top:15px; color:var(--text-3); }
+/* Repère de couleur par groupe (décoratif : le titre nomme le groupe).
+   Réutilise les couleurs --famille-* de Tarifs. */
+.partenaires-groupe--partenaires { --famille: var(--famille-textile); } /* vert */
+.partenaires-groupe--soutiens    { --famille: var(--famille-3d); }      /* bleu */
 
-.projets-slider {
-  overflow:hidden;
-  mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);
+/* Mobile d'abord : une colonne, deux dès 36,25rem, trois dès 56,25rem */
+.partenaires-grid {
+  list-style:none; padding:0; margin:0;
+  display:grid; grid-template-columns:1fr; gap:1rem;
 }
-.projets-track {
-  display:flex; gap:25px; width:max-content;
-  animation:slide 35s linear infinite;
+/* Carte non cliquable : pas d'effet de survol */
+.partenaire-card {
+  display:flex; flex-direction:column; overflow:hidden; border-radius:1.25rem;
+  background:var(--bg-card); border:1px solid var(--border);
+  border-top:0.375rem solid var(--famille, var(--text-muted));
 }
-.projets-track img {
-  width:420px; height:260px; object-fit:cover;
-  border-radius:28px; box-shadow:0 10px 30px rgba(0,0,0,0.25);
+/* Logos fournis sur fond blanc : zone blanche dans les deux thèmes */
+.partenaire-logo {
+  display:flex; align-items:center; justify-content:center;
+  height:8rem; padding:1rem 1.5rem;
+  background:var(--color-blanc); border-bottom:1px solid var(--border);
 }
-@keyframes slide { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+.partenaire-logo img { width:auto; height:auto; max-width:100%; max-height:100%; }
+.partenaire-card h3 { padding:1.25rem 1.25rem 0; font-size:1.25rem; line-height:1.3; color:var(--heading); }
+.partenaire-card h3:last-child { padding-bottom:1.5rem; }
+.partenaire-card p { padding:0.5rem 1.25rem 1.5rem; font-size:1rem; line-height:1.5; color:var(--text-3); }
+@media (min-width:36.25rem) { .partenaires-grid { grid-template-columns:repeat(2,1fr); } }
+@media (min-width:56.25rem) { .partenaires-grid { grid-template-columns:repeat(3,1fr); gap:1.5rem; } }
 
 /* =========================================================
-   PORTFOLIO
+   CONTACTS
+   Gabarit de Tarifs ; cartes de Partenaires (.partenaires-grid,
+   .partenaire-card) ; repères de couleur .tarifs-famille--* (décoratifs).
+   Propre à la page : contenu des cartes et mode d'emploi Framateam.
 ========================================================= */
 
-.portfolio-section { background:var(--portfolio-bg); display:flex; justify-content:center; }
-.portfolio-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:1100px; margin:auto; }
+/* Cartes de contact : texte resserré (plusieurs paragraphes par carte) */
+.contact-card { padding-bottom:1.25rem; }
+.contact-card h3 { padding-bottom:0.25rem; }
+.contact-card p, .contact-card address, .contact-card dl { padding:0.25rem 1.25rem 0; margin:0; }
+.contact-card address { font-style:normal; color:var(--text-2); }
+.contact-sous-titre { font-weight:600; color:var(--heading); }
+.contact-horaires { display:grid; grid-template-columns:auto 1fr; gap:0.25rem 1.25rem; }
+.contact-horaires dt { color:var(--text-2); }
+.contact-horaires dd { margin:0; font-weight:700; color:var(--heading); }
+.contact-horaires small { font-weight:400; color:var(--text-3); }
 
-.portfolio-card {
-  background:var(--bg-card); border-radius:28px; overflow:hidden;
-  border:1px solid var(--border); transition:0.4s;
+/* Liens dans le contenu (pas de couleur de lien globale) ; boutons exclus */
+.contact-card a, .framateam-encart a, .etape a:not(.tarifs-bouton) {
+  color:var(--link); text-decoration:underline; text-underline-offset:0.15em;
 }
-.portfolio-card:hover {
-  transform:translateY(-10px);
-  border-color:var(--card-hover-border);
-  box-shadow:0 15px 50px var(--card-hover-shadow);
+.contact-card a { overflow-wrap:anywhere; }
+
+/* Point de départ : prérequis et raccourci pour les membres déjà inscrits */
+.framateam-depart { display:grid; grid-template-columns:1fr; gap:1rem; margin-bottom:2.5rem; }
+.framateam-encart {
+  padding:1.25rem 1.5rem; border-radius:1.25rem;
+  background:var(--bg-card); border:1px solid var(--border);
 }
-.portfolio-card img { width:100%; height:240px; object-fit:cover; }
-.portfolio-content { padding:30px; }
-.portfolio-content h3 { margin-bottom:12px; }
-.portfolio-content p { color:var(--text-3); }
+.framateam-encart h3 { font-size:1.25rem; color:var(--heading); margin-bottom:0.5rem; }
+.framateam-encart ul { margin:0; padding-left:1.25rem; }
+.framateam-encart li + li, .framateam-encart p + p { margin-top:0.5rem; }
+@media (min-width:56.25rem) { .framateam-depart { grid-template-columns:repeat(2,1fr); gap:1.5rem; } }
+
+/* Étapes : une carte par action, dans l'ordre ; le numéro est écrit dans le titre
+   (« Étape 1 sur 4 ») donc la liste n'affiche pas de puce.
+   Liseré de couleur : repère décoratif de la section. */
+.etapes { list-style:none; padding:0; margin:0; display:grid; gap:1.5rem; }
+.etape {
+  display:grid; grid-template-columns:1fr; gap:1.25rem; align-items:center;
+  padding:1.5rem 1.25rem; border-radius:1.25rem;
+  background:var(--bg-card); border:1px solid var(--border);
+  border-left:0.375rem solid var(--famille, var(--border));
+}
+.etape h3 { font-size:1.375rem; line-height:1.3; color:var(--heading); margin-bottom:0.75rem; }
+.etape-numero {
+  display:block; margin-bottom:0.25rem;
+  font-size:0.9375rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+  color:var(--link);
+}
+.etape-texte p { color:var(--text-2); line-height:1.6; }
+.etape-texte p + p { margin-top:1rem; }
+.etape-action { margin-block:1.25rem; }
+.etape-astuce {
+  padding:0.75rem 1rem; border-radius:0.75rem; font-size:1rem;
+  background:var(--bg-card-2); border-left:0.25rem solid var(--famille-textile);
+}
+.etape-adresse { overflow-wrap:anywhere; color:var(--heading); }
+/* Captures fournies sur fond blanc ou sombre : cadre fin pour les détacher de la carte */
+.etape-capture {
+  width:100%; height:auto; border-radius:0.75rem; border:1px solid var(--border);
+}
+@media (min-width:56.25rem) {
+  .etape { grid-template-columns:minmax(0, 1fr) minmax(0, 24rem); gap:2rem; padding:2rem; }
+  .etape:not(:has(.etape-capture)) { grid-template-columns:minmax(0, 1fr); }
+  .etape:not(:has(.etape-capture)) .etape-texte { max-width:var(--largeur-lecture); }
+}
+
+/* Application mobile : liste numérotée courte, largeur de lecture */
+.etapes-courtes { max-width:var(--largeur-lecture); margin:0; padding-left:1.5rem; color:var(--text-2); line-height:1.6; }
+.etapes-courtes li + li { margin-top:0.75rem; }
+.etapes-courtes li::marker { font-weight:700; color:var(--link); }
 
 /* =========================================================
    ACTUALITÉS
@@ -424,14 +575,14 @@ button, .btn {
 }
 .blog-date-box { min-width:120px; text-align:center; }
 .blog-date-box .day {
-  display:block; font-size:64px; font-weight:800; line-height:1;
+  display:block; font-size:4rem; font-weight:800; line-height:1;
   background: var(--blog-date-gradient);
   background-clip:text; -webkit-background-clip:text;
   -webkit-text-fill-color: var(--blog-date-fill);
   color: var(--heading);
 }
-.blog-date-box .month { font-size:16px; letter-spacing:3px; color:var(--blog-month-color); font-weight:600; }
-.blog-content h2 { font-size:34px; margin-bottom:12px; }
+.blog-date-box .month { font-size:1rem; letter-spacing:3px; color:var(--blog-month-color); font-weight:600; }
+.blog-content h2 { font-size:2.125rem; margin-bottom:12px; }
 .blog-content p { color:var(--text-3); }
 .blog-content a { display:inline-block; margin-top:15px; color:var(--blog-link); text-decoration:none; font-weight:600; }
 .blog-content a:hover { text-decoration:underline; }
@@ -455,148 +606,303 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
    TARIFS
 ========================================================= */
 
+/* Bandeau sur fond uni, comme Actualités ; h1 à la même hauteur (--marge-haut-page).
+   La barre fixe est déjà compensée par body. */
 .tarifs {
-  min-height:45vh; display:flex; align-items:center; justify-content:center; text-align:center;
-  background: linear-gradient(var(--hero-tarifs)), url("image/background.jpg");
-  background-size:cover; background-position:center;
+  display:flex; justify-content:center; text-align:center;
+  padding-block:var(--marge-haut-page) 2.5rem;
+  background:var(--bg);
 }
 .tarifs-container { flex-direction:column; }
-.tarifs h1 {
-  font-size:82px; margin-bottom:16px;
-  background: var(--h1-gradient);
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color: var(--blog-date-fill);
-  color: var(--heading);
+.tarifs h1 { margin-bottom:1rem; } /* taille et couleur communes (comme Actualités) */
+.tarifs p { max-width:var(--largeur-lecture); margin:auto; color:var(--text-3); }
+.tarifs p + p { margin-top:1rem; }
+
+.tarifs-section { padding:3.75rem 0; background:var(--bg); }
+/* =========================================================
+   FONDS DE SECTION RYTHMÉS (communs : accueil, tarifs…)
+   teinte-1 = bleu pâle, teinte-2 = vert pâle, accent = violet plein (texte blanc).
+   Ratios de contraste : variables --bg-section-* des blocs de thème.
+   Sélecteur « section.… » : passe devant les fonds propres aux sections.
+========================================================= */
+section.section-fond--teinte-1 { background:var(--bg-section-teinte-1); }
+section.section-fond--teinte-2 { background:var(--bg-section-teinte-2); }
+section.section-fond--accent   { background:var(--bg-section-accent); color:var(--text-sur-accent); }
+.section-fond--accent h2 { color:var(--text-sur-accent); }
+
+
+/* Titres de section alignés à gauche, comme les sous-titres et les tableaux,
+   et moins grands (écart h2/h3 réduit). Sections de tarifs et de partenaires. */
+.tarifs-section .section-title {
+  align-items:flex-start; text-align:left; max-width:none; margin:0 0 2rem;
 }
-.tarifs p { max-width:700px; margin:auto; color:var(--text-3); }
+.tarifs-section .section-title h2,
+.tarifs-section .section-title p { text-align:left; margin-inline:0; }
+.tarifs-section h2 { font-size:clamp(1.875rem, 5vw, 2.5rem); margin-bottom:0.5rem; }
+.tarifs-sous-titre { font-size:1.375rem; color:var(--text-2); }
 
-.container-page { width:90%; max-width:1300px; margin:auto; }
-.tarifs-section { padding:60px 0; background:var(--bg); }
-.tarifs-section:nth-child(even) { background:var(--bg-alt); }
-
-/* ── Design A : cartes de tarifs ── */
-.service-cards { margin-top:40px; display:flex; flex-direction:column; gap:14px; }
-
-.service-row {
+/* ── Tableaux de tarifs : vrais <table> (caption, th scope).
+   Pas de display:block sur les éléments du tableau (perte de sémantique
+   dans certains navigateurs) : 3 colonnes qui tiennent jusqu'à 320 px. ── */
+.tarifs-table {
+  width:100%; border-collapse:separate; border-spacing:0;
   background:var(--bg-card); border:1px solid var(--border);
-  border-radius:20px; padding:22px 28px;
-  display:flex; align-items:center; justify-content:space-between; gap:20px;
-  transition:0.3s;
+  border-radius:1.25rem; overflow:hidden;
 }
-.service-row:hover {
-  border-color:var(--card-hover-border);
-  box-shadow:0 8px 30px var(--card-hover-shadow);
-  transform:translateY(-3px);
+.tarifs-table th, .tarifs-table td {
+  padding:0.75rem 0.375rem; text-align:left; vertical-align:middle;
+  border-top:1px solid var(--border-2);
 }
-
-.service-name { font-size:18px; font-weight:600; color:var(--heading); }
-.service-detail { font-size:14px; color:var(--text-3); margin-top:4px; }
-
-.service-prices { display:flex; gap:12px; flex-shrink:0; }
-
-.price-pill {
-  display:flex; flex-direction:column; align-items:center;
-  padding:10px 20px; border-radius:14px; min-width:90px;
+.tarifs-table thead th {
+  border-top:none; padding-block:0.75rem;
+  font-size:0.75rem; font-weight:600;
+  color:var(--text-muted); background:var(--bg-card-2);
 }
-.price-pill.member {
-  background:var(--bg-card-2);
-  border:1px solid var(--border);
+.tarifs-table tbody th { font-size:1.0625rem; font-weight:600; color:var(--heading); line-height:1.4; }
+.tarifs-table__detail {
+  display:block; margin-top:0.25rem;
+  font-size:0.875rem; font-weight:400; color:var(--text-3);
 }
-.price-pill.extern {
-  background:transparent;
-  border:1px solid var(--border-2);
+/* Colonnes de prix : alignées à droite, jamais coupées */
+.tarifs-table td, .tarifs-table thead th + th { text-align:right; white-space:nowrap; }
+/* Mobile : colonnes de prix au plus juste, la place va à la prestation */
+.tarifs-table th:first-child { padding-left:0.875rem; }
+.tarifs-table td:last-child, .tarifs-table thead th:last-child { padding-right:0.875rem; }
+.tarifs-table td { width:1%; font-size:0.9375rem; font-weight:700; color:var(--text-2); }
+.tarifs-table .tarifs-table__adherent { color:var(--link); }
+.tarifs-table td.tarifs-table__demande {
+  white-space:normal; font-size:0.9375rem; font-weight:500; color:var(--text-3);
 }
-.price-label { font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px; }
-.price-pill.member .price-label { color:var(--link); }
-.price-val { font-size:20px; font-weight:700; color:var(--heading); }
-.price-pill.member .price-val { color:var(--link); }
-.price-pill.extern .price-val { color:var(--text-2); }
 
 .tarif-note {
-  margin-top:20px; padding:18px 24px; border-radius:14px;
+  margin-top:1.25rem; padding:1.125rem 1.5rem; border-radius:0.875rem;
   background:var(--tarif-note-bg); border:1px solid var(--tarif-note-border);
 }
-.tarif-note p { color:var(--tarif-note-color); font-size:15px; }
+.tarif-note ul { padding-left:1.25rem; display:flex; flex-direction:column; gap:0.5rem; }
+.tarif-note li { color:var(--tarif-note-color); font-size:0.9375rem; line-height:1.5; }
 
-.adhesion-grid { margin-top:50px; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+/* Sous-blocs « Utilisation des machines » / « Matière première » */
+.tarifs-sous-titre { margin-top:3rem; }
+.tarifs-sous-titre + .tarifs-table { margin-top:1rem; }
+.section-title + .tarifs-sous-titre { margin-top:0; }
+
+/* Liens dans le contenu des tarifs (pas de couleur de lien globale) */
+.tarifs a, .adhesion-card a, .tarif-note a, .tarifs-source a {
+  color:var(--link); text-decoration:underline; text-underline-offset:0.15em;
+}
+
+/* Mobile d'abord : une colonne, trois à partir de 56,25rem (900 px) */
+.adhesion-grid { display:grid; grid-template-columns:1fr; gap:1rem; }
+/* Cartes non cliquables : pas d'effet de survol (il laisserait croire à un lien) */
 .adhesion-card {
-  padding:40px 30px; text-align:center; border-radius:30px;
-  background:var(--bg-card); border:1px solid var(--border); transition:0.4s;
+  padding:1.5rem 1.25rem; text-align:center; border-radius:1.25rem;
+  background:var(--bg-card); border:1px solid var(--border);
 }
-.adhesion-card:hover {
-  transform:translateY(-10px);
-  border-color:var(--card-hover-border);
-  box-shadow:0 15px 50px var(--card-hover-shadow);
-}
-.adhesion-card h3 { color:var(--heading); }
-.adhesion-card p { color:var(--text-3); }
+.adhesion-card h3 { color:var(--heading); margin-bottom:0; }
+.adhesion-card p { color:var(--text-3); font-size:1rem; line-height:1.5; }
 
 .prix {
-  font-size:64px; font-weight:800; margin:20px 0;
-  background: var(--prix-color);
-  background-clip:text; -webkit-background-clip:text;
-  -webkit-text-fill-color: var(--prix-fill);
-  color: var(--link);
+  font-family:var(--font-titres); font-weight:var(--graisse-titres, 700);
+  font-size:3rem; line-height:1.1; margin:0.5rem 0 0.75rem; color:var(--link);
 }
 
-.adhesion-cta { margin-top:50px; display:flex; justify-content:center; }
-.adhesion-cta a {
-  display:inline-block; padding:16px 32px; border-radius:999px;
-  background: var(--adhesion-cta-bg); color:white; text-decoration:none;
-  font-weight:600; box-shadow:0 4px 20px var(--adhesion-cta-shadow); transition:0.3s;
+/* Prix remplacé par un texte (« Nous contacter ») */
+.prix--texte { font-size:1.75rem; line-height:1.2; margin:1rem 0 1.25rem; }
+
+/* Offre « première adhésion » : argument mis en avant juste avant le bouton */
+.adhesion-offre {
+  margin-top:1.25rem; padding:1rem 1.25rem; border-radius:0.875rem;
+  background:var(--tarif-note-bg); border:1px solid var(--tarif-note-border);
+  border-left:0.375rem solid var(--link);
+  color:var(--heading); font-size:1.0625rem; line-height:1.5;
 }
-.adhesion-cta a:hover { transform:translateY(-3px); }
+.adhesion-offre strong { color:var(--link); }
+
+.adhesion-cta { margin-top:1.75rem; display:flex; justify-content:center; }
+/* Même gabarit que les boutons de l'accueil : texte centré, sans ombre permanente,
+   hauteur ≥ 44 px */
+.adhesion-cta a, .tarifs-bouton {
+  display:inline-block; min-height:2.75rem; padding:0.75rem 1.5rem; border-radius:999px;
+  background: var(--adhesion-cta-bg); color:var(--color-blanc); text-decoration:none;
+  font-size:1rem; font-weight:600; line-height:1.3; text-align:center;
+}
+.tarifs-bouton--secondaire {
+  background:transparent; color:var(--link); box-shadow:inset 0 0 0 2px currentColor;
+}
+/* Mouvement au survol seulement si l'utilisateur n'a pas demandé de réduire les animations */
+@media (prefers-reduced-motion: no-preference) {
+  .adhesion-cta a, .tarifs-bouton { transition:transform 0.3s; }
+  .adhesion-cta a:hover, .tarifs-bouton:hover { transform:translateY(-0.1875rem); }
+}
+
+/* Sommaire du bandeau : accès direct à chaque section (cibles ≥ 44 px) */
+.tarifs-sommaire { margin-top:1.5rem; }
+.tarifs-sommaire ul {
+  list-style:none; padding:0; margin:0;
+  display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;
+}
+.tarifs-sommaire a {
+  display:inline-flex; align-items:center; min-height:2.75rem; padding:0.5rem 1.25rem;
+  border-radius:999px; border:2px solid currentColor; background:var(--bg-card);
+  color:var(--link); font-weight:600; text-decoration:none;
+}
+.tarifs-sommaire a:hover { text-decoration:underline; text-underline-offset:0.15em; }
+
+/* Repère de couleur par famille de machines : liseré en haut des tableaux
+   et pastille dans le sommaire (décoratif : le titre nomme déjà la famille) */
+.tarifs-famille--decoupe { --famille: var(--famille-decoupe); }
+.tarifs-famille--textile { --famille: var(--famille-textile); }
+.tarifs-famille--3d      { --famille: var(--famille-3d); }
+.tarifs-section .tarifs-table { border-top:0.375rem solid var(--famille, var(--border)); }
+.tarifs-sommaire li[class] a::before {
+  content:""; width:0.625rem; height:0.625rem; border-radius:50%;
+  margin-right:0.5rem; background:var(--famille);
+}
+
+/* Bloc final « Venir utiliser les machines » */
+.tarifs-suite { text-align:center; }
+.tarifs-suite h2 { margin-bottom:1rem; }
+.tarifs-suite p { max-width:var(--largeur-lecture); margin-inline:auto; }
+/* Bloc final sur fond violet : texte, liens et boutons inversés */
+.section-fond--accent.tarifs-suite p,
+.section-fond--accent .tarifs-source a { color:var(--text-sur-accent); }
+.section-fond--accent .tarifs-bouton { background:var(--color-blanc); color:var(--bg-section-accent); }
+.section-fond--accent .tarifs-bouton--secondaire { background:transparent; color:var(--text-sur-accent); }
+.section-fond--accent a:focus-visible { outline-color:var(--focus-sur-accent); }
+.tarifs-actions {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; margin-block:1.75rem 2.5rem;
+}
+.tarifs-source { font-size:0.9375rem; }
+
+@media (min-width:36.25rem) {
+  .tarifs-table th, .tarifs-table td { padding:1rem 1.25rem; }
+  .tarifs-table thead th { font-size:0.8125rem; letter-spacing:0.04em; text-transform:uppercase; }
+  /* Même largeur de colonnes de prix dans tous les tableaux (alignement vertical) */
+  .tarifs-table thead th + th { width:9rem; }
+  .tarifs-table td { font-size:1.125rem; }
+}
+@media (min-width:56.25rem) {
+  .adhesion-grid { grid-template-columns:repeat(3,1fr); }
+}
 
 /* =========================================================
    FOOTER
 ========================================================= */
 
-.footer { border-top:1px solid var(--footer-border); background:var(--footer-bg); }
-.footer-container {
-  width:80%; max-width:1300px; margin:auto; padding:40px 0;
-  display:grid; grid-template-columns:2fr 1fr 1fr; gap:50px;
+/* Bandeau en colonnes (inspiré du footer du planning, mais aux couleurs de la charte) :
+   1 bloc accent + blocs sur fond de carte, séparateurs fins. Une colonne en mobile. */
+.footer { border-top:1px solid var(--footer-border); background:var(--footer-bg); padding-block:1.5rem 0; }
+.footer-bandeau {
+  width:var(--largeur-contenu); margin-inline:auto;
+  display:grid; grid-template-columns:1fr;
+  background:var(--bg-card);
+  border:1px solid var(--border); border-radius:0.75rem;
+  overflow:hidden; box-shadow:0 0.25rem 1rem var(--card-hover-shadow);
 }
-.footer h3, .footer h4 { margin-bottom:20px; color:var(--heading); }
-.footer p, .footer a { color:var(--text-muted); text-decoration:none; margin-bottom:12px; display:block; }
-.footer a:hover { color:var(--heading); }
-.footer-map-link { display:inline-flex !important; align-items:center; gap:6px; margin-top:12px; font-weight:500; color:var(--link) !important; }
-.footer-bottom { border-top:1px solid var(--footer-border); text-align:center; padding:25px; color:var(--text-muted); }
+.footer-bloc { padding:1rem; font-size:0.9375rem; line-height:1.6; color:var(--text-2); }
+.footer-bloc + .footer-bloc { border-top:1px solid var(--border); }
+/* Mobile (dès 22rem) : « Pages du site » et « En ligne » côte à côte, Contact en dessous */
+@media (min-width:22rem) and (max-width:55.99rem) {
+  .footer-bandeau { grid-template-columns:1fr 1fr; grid-template-areas:"asso asso" "pages web" "contact contact"; }
+  .footer-bloc--accent { grid-area:asso; }
+  .footer-bloc--pages { grid-area:pages; }
+  .footer-bloc--web { grid-area:web; border-left:1px solid var(--border); }
+  .footer-bloc--contact { grid-area:contact; }
+}
+.footer-bloc p, .footer-bloc address { margin:0 0 0.75rem; font-style:normal; color:inherit; }
+.footer-titre { font-size:1.125rem; line-height:1.3; margin:0 0 0.75rem; color:var(--heading); }
+/* Bande de couleur du logo en haut de chaque bloc clair (décorative), alignée sur les séparateurs */
+.footer-bloc--pages   { --footer-bande:var(--color-violet); }
+.footer-bloc--web     { --footer-bande:var(--color-vert); }
+.footer-bloc--contact { --footer-bande:var(--color-bleu); }
+.footer-bloc--pages, .footer-bloc--web, .footer-bloc--contact {
+  box-shadow:inset 0 0.375rem 0 var(--footer-bande); padding-top:1.375rem;
+}
+.footer-liste { list-style:none; margin:0; padding:0; }
+.footer-liste li + li { margin-top:0.5rem; }
+
+/* Logo du réseau devant le lien (décoratif : le nom est écrit en clair).
+   Boîte inline vide : couleur du lien, pas de coupure entre logo et texte. */
+.lien-reseau::before {
+  content:""; display:inline; padding-left:1em; margin-right:0.45em;
+  background:currentColor;
+  -webkit-mask:var(--icone-reseau) center / contain no-repeat;
+  mask:var(--icone-reseau) center / contain no-repeat;
+}
+/* Retrait négatif : les lignes suivantes s'alignent sous le texte, pas sous le logo
+   (1.45em = largeur du logo + marge). Sans :has(), simple retour à la ligne normal. */
+.footer-liste li:has(> .lien-reseau) { padding-left:1.45em; text-indent:-1.45em; }
+.lien-reseau--discussion { --icone-reseau:url("image/reseaux/discussion.svg"); }
+.lien-reseau--github     { --icone-reseau:url("image/reseaux/github.svg"); }
+.lien-reseau--instagram  { --icone-reseau:url("image/reseaux/instagram.svg"); }
+.lien-reseau--facebook   { --icone-reseau:url("image/reseaux/facebook.svg"); }
+.lien-reseau--linkedin   { --icone-reseau:url("image/reseaux/linkedin.svg"); }
+.lien-reseau--tiktok     { --icone-reseau:url("image/reseaux/tiktok.svg"); }
+.lien-reseau--x          { --icone-reseau:url("image/reseaux/x.svg"); }
+.footer-bloc a { color:var(--link); text-decoration:underline; text-underline-offset:0.15em; }
+.footer-bloc a:hover { text-decoration-thickness:2px; }
+.footer a[aria-current="page"] { color:var(--heading); font-weight:700; text-decoration-thickness:2px; }
+
+/* Bloc accent : blanc sur bleu foncé (5.85:1), dans les deux thèmes.
+   Bleu plutôt que violet : la section « services » juste au-dessus est déjà violette. */
+.footer-bloc--accent { background:var(--color-bleu-fonce); color:var(--color-blanc); }
+.footer-bloc--accent .footer-titre, .footer-bloc--accent a { color:var(--color-blanc); }
+.footer-bloc--accent a:focus-visible { outline:3px solid var(--color-blanc); outline-offset:3px; }
+.footer-statut { font-weight:600; }
+.footer-bloc--accent .footer-don {
+  display:inline-block; min-height:2.75rem; margin-top:0.25rem; padding:0.6rem 1.25rem;
+  border-radius:999px; box-shadow:inset 0 0 0 2px currentColor;
+  font-weight:600; text-decoration:none;
+}
+.footer-bloc--accent .footer-don:hover { background:var(--color-blanc); color:var(--color-bleu-fonce); }
+
+.footer-bas {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem 1.5rem;
+  padding:1.5rem var(--gouttiere); font-size:0.875rem; color:var(--text-muted);
+}
+.footer-bas p, .footer-bas ul { margin:0; font-size:inherit; }
+.footer-bas ul { list-style:none; padding:0; }
+.footer-bas a { color:var(--link); text-decoration:underline; text-underline-offset:0.15em; }
+.footer-bas a:hover { text-decoration-thickness:2px; }
+
+@media (min-width:56rem) {
+  .footer { padding-block-start:2.5rem; }
+  .footer-bandeau { grid-template-columns:1.4fr 1fr 1fr 1fr; }
+  .footer-bloc { padding:1.5rem; }
+  .footer-bloc--pages, .footer-bloc--web, .footer-bloc--contact { padding-top:1.875rem; }
+  .footer-bloc + .footer-bloc { border-top:0; border-left:1px solid var(--border); }
+}
 
 /* =========================================================
    PILL SWITCH (toggle thème)
 ========================================================= */
 
 .pill-switch {
-  background:none; border:none; padding:0; cursor:pointer;
+  background:none; border:none; padding:0; cursor:pointer; color:inherit; /* pas le noir par défaut des boutons */
   display:flex; align-items:center;
 }
 #desktop-theme-toggle { display:flex; }
 
 .pill-track {
   width:64px; height:34px; border-radius:999px;
-  background: #0d1f3c;
-  border: 2px solid #1e3a5f;
+  background: var(--pill-track-bg);
+  border: 2px solid var(--pill-track-border);
   display:flex; align-items:center; padding:3px;
   transition: background 0.35s, border-color 0.35s;
   position:relative;
 }
 .pill-thumb {
   width:26px; height:26px; border-radius:50%;
-  background: #0079c9;
+  background: var(--pill-thumb-bg);
   display:flex; align-items:center; justify-content:center;
   transition: transform 0.35s cubic-bezier(.4,0,.2,1), background 0.35s;
   transform: translateX(0);
   flex-shrink:0;
 }
-.pill-icon::before { content:"🌙"; font-size:14px; line-height:1; }
+.pill-icon::before { content:"🌙"; font-size:0.875rem; line-height:1; }
 
 /* État clair — classe .is-light ajoutée par le JS */
-.pill-switch.is-light .pill-track {
-  background: #fff3d6;
-  border-color: #f6c640;
-}
 .pill-switch.is-light .pill-thumb {
-  background: #f6a800;
   transform: translateX(30px);
 }
 .pill-switch.is-light .pill-icon::before { content:"☀️"; }
@@ -606,21 +912,20 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   display:none; align-items:center; justify-content:space-between;
   padding:14px 24px; margin-top:4px;
 }
-.nav-theme-label { font-size:17px; font-weight:500; color:var(--text-2); }
+.nav-theme-label { font-size:1.0625rem; font-weight:500; color:var(--text-2); }
 
 /* =========================================================
    PLANNING — SECTION "CETTE SEMAINE"
 ========================================================= */
 .semaine-section-block {
-  padding: 100px 0;
   text-align: center;
   background: var(--bg-alt);
 }
 
 .semaine-section-block h2 {
-  font-size: 42px;
+  font-size:2.625rem;
   font-weight: 800;
-  letter-spacing: -1.5px;
+  letter-spacing: var(--espacement-titres);
   color: var(--heading);
   margin-bottom: 12px;
   display: inline-flex;
@@ -630,16 +935,18 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 
 .semaine-section-block .planning-sous-titre {
   color: var(--text-3);
-  font-size: 17px;
-  margin-bottom: 50px;
+  font-size: 1.0625rem;
+  margin-bottom: 2rem;
 }
 
-.semaine-section-block .semaine-events {
+.semaine-section-block .semaine-events { margin-bottom: 2rem; }
+.semaine-intro { margin-bottom: 1rem; color: var(--text-2); }
+.semaine-liste {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 1.5rem;
   justify-content: center;
-  margin-bottom: 40px;
 }
 
 /* Carte événement (semaine) */
@@ -649,76 +956,73 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   gap: 18px;
   padding: 24px 28px;
   border-radius: 18px;
-  min-width: 260px;
-  max-width: 320px;
-  color: #fff;
+  min-width: min(16.25rem, 100%);
+  max-width: 20rem;
+  background: var(--evt-bg);
+  color: var(--evt-texte);
   box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
   text-align: left;
 }
-.semaine-event-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
-}
+/* Couleurs des événements (valeur "color" du JSON) → charte, texte AA vérifié */
+.evt--teal              { --evt-bg: var(--color-bleu-fonce);   --evt-texte: var(--color-blanc); }       /* 5.85:1 */
+.evt--violet, .evt--pink { --evt-bg: var(--color-violet-fonce); --evt-texte: var(--color-blanc); }       /* 7.48:1 */
+.evt--navy              { --evt-bg: var(--color-ardoise);      --evt-texte: var(--color-blanc); }       /* 9:1 */
+.evt--green, .evt--orange { --evt-bg: var(--color-vert);       --evt-texte: var(--color-ardoise-950); } /* 6.28:1 */
 
 .semaine-event-date {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 56px;
-  padding: 10px 14px;
-  background: rgba(255,255,255,0.18);
+  min-width: 3.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid currentColor;
   border-radius: 12px;
-  backdrop-filter: blur(6px);
 }
+.semaine-event-date .mois { font-size: 0.8rem; font-weight: 600; }
 .semaine-event-date .num {
-  font-size: 28px;
+  font-size:1.75rem;
   font-weight: 800;
   line-height: 1;
 }
 .semaine-event-date .jour {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
-  margin-top: 4px;
-  opacity: 0.9;
 }
 
 .semaine-event-body {
   flex: 1;
 }
 .semaine-event-titre {
-  font-size: 18px;
+  font-size:1.125rem;
   font-weight: 700;
+  line-height: 1.3;
   margin-bottom: 6px;
-  color: #fff;
+  color: inherit;
 }
 .semaine-event-horaire {
-  font-size: 14px;
+  font-size: 0.9rem;
   font-weight: 500;
-  opacity: 0.92;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  color: inherit;
 }
 
 .semaine-section-block .semaine-vide {
   width: 100%;
   text-align: center;
   color: var(--text-muted);
-  padding: 40px;
-  font-style: italic;
-  font-size: 16px;
+  padding: 1.5rem 0;
+  font-size:1rem;
 }
+.semaine-section-block .semaine-vide a { color: var(--link); }
 
 .semaine-section-block .semaine-lien {
   display: inline-block;
   color: var(--link);
   text-decoration: none;
   font-weight: 600;
-  font-size: 16px;
+  font-size:1rem;
   padding: 12px 28px;
   border: 1px solid var(--link);
   border-radius: 999px;
@@ -726,7 +1030,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 }
 .semaine-section-block .semaine-lien:hover {
   background: var(--link);
-  color: #fff;
+  color: var(--color-blanc);
   transform: translateY(-2px);
 }
 
@@ -735,14 +1039,14 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
    PLANNING — SECTION "PLANNING DU MOIS"
 ========================================================= */
 .planning-mensuel-section {
-  padding: 100px 0;
+  padding: var(--marge-haut-page) 0 6.25rem;
   background: var(--bg);
   text-align: center;
 }
 .planning-mensuel-section h2 {
-  font-size: 42px;
+  font-size:2.625rem;
   font-weight: 800;
-  letter-spacing: -1.5px;
+  letter-spacing: var(--espacement-titres);
   color: var(--heading);
   margin-bottom: 12px;
   display: inline-flex;
@@ -751,17 +1055,44 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 }
 .planning-mensuel-section .planning-sous-titre {
   color: var(--text-3);
-  font-size: 17px;
-  margin-bottom: 50px;
+  font-size: 1.0625rem;
+  margin-bottom: 0.5rem;
 }
+.planning-inscription {
+  color: var(--text-3);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin-bottom: 3rem;
+}
+.planning-inscription a {
+  color: var(--link);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+/* Couleurs des catégories de l'agenda : SEUL endroit où les modifier.
+   Elles viennent de l'outil externe du planning (clés "color" de planning-data.json),
+   sont hors charte et identiques en thème clair et sombre.
+   Utilisées par les vignettes de l'agenda et par les pastilles de légende du bandeau infos. */
+:root {
+  --planning-teal:   #1ABFBF;
+  --planning-pink:   #E8366F;
+  --planning-violet: #9E4BA8;
+  --planning-green:  #73A841;
+  --planning-navy:   #394C53;
+}
+.planning-couleur--teal   { background-color: var(--planning-teal); }
+.planning-couleur--pink   { background-color: var(--planning-pink); }
+.planning-couleur--violet { background-color: var(--planning-violet); }
+.planning-couleur--green  { background-color: var(--planning-green); }
+.planning-couleur--navy   { background-color: var(--planning-navy); }
 
 /* Carte principale du planning */
 .planning-card-site {
-  max-width: 1100px;
   margin: 0 auto;
   border-radius: 24px;
   overflow: hidden;
-  background: linear-gradient(135deg, #0b1120 0%, #111827 100%);
+  background: linear-gradient(135deg, var(--color-ardoise-950) 0%, var(--color-ardoise-900) 100%);
   border: 1px solid var(--border);
   box-shadow: 0 20px 60px rgba(0,0,0,0.3);
 }
@@ -769,38 +1100,30 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 /* En-tête de la carte */
 .planning-card-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 1rem 1.5rem;
   padding: 28px 36px;
-  background: linear-gradient(135deg, #1a4f8a 0%, #2563eb 100%);
-  color: #fff;
+  background: var(--color-ardoise);
+  border-bottom: 4px solid var(--color-violet);
+  color: var(--color-blanc); /* 9:1 */
+}
+/* Mois + « au » + logo : un bloc insécable, aligné sur la ligne de base du mois */
+.planning-card-titre {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  white-space: nowrap;
 }
 .planning-card-mois {
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-.planning-card-logo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  font-family: var(--font-titres);
+  font-size: 2rem;
+  font-weight: var(--graisse-titres, 700);
+  letter-spacing: var(--espacement-titres);
   line-height: 1;
 }
-.planning-card-logo .l1,
-.planning-card-logo .l2 {
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-.planning-card-logo .l1 .b,
-.planning-card-logo .l2 .b2 { color: #60a5fa; }
-.planning-card-logo .l3 {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  opacity: 0.8;
-  margin-top: 2px;
-}
+/* En-tête toujours sur fond ardoise → version à texte blanc */
+.planning-card-logo { height: 2rem; width: auto; }
 
 /* Colonnes */
 .planning-cols {
@@ -821,10 +1144,12 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   border-bottom: 1px solid var(--border);
 }
 .planning-col-head h3 {
-  font-size: 18px;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--heading);
-  text-align: center;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 .planning-col-body {
   display: flex;
@@ -833,42 +1158,50 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   padding: 16px;
 }
 .planning-week-row {
-  min-height: 90px;
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
 }
+/* Jour sans événement : petite pastille en haut de la case */
 .planning-week-empty {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.02);
-  border: 1px dashed var(--border-2);
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  /* Discret, convention « inactif » (comme l'affiche) : italique, texte grisé, pointillés.
+     --text-muted reste AA (5,4:1 en clair, 6,3:1 en sombre) : la date doit rester lisible. */
+  background: transparent;
+  border: 1px dashed var(--border);
   color: var(--text-muted);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-style: italic;
+  font-weight: 400;
 }
 
-/* Carte événement (mois) */
+/* Carte événement (mois) : date au-dessus de l'image à gauche, texte à droite */
 .planning-ev-card {
   width: 100%;
-  min-width: 0;   /* ← ajout */ 
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "date body"
+    "img  body";
+  align-items: start;
+  justify-items: center;
+  column-gap: 0.625rem;
+  row-gap: 0.5rem;
+  padding: 0.75rem;
+  text-align: left;
   border-radius: 14px;
-  color: #fff;
+  color: var(--color-blanc);
   box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease;
   overflow: hidden;
 }
-.planning-ev-card:hover {
-  transform: scale(1.03);
-}
 .planning-ev-date {
+  grid-area: date;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -880,12 +1213,12 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   flex-shrink: 0;
 }
 .planning-ev-date .num {
-  font-size: 22px;
+  font-size:1.375rem;
   font-weight: 800;
   line-height: 1;
 }
 .planning-ev-date .mois {
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -893,36 +1226,84 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   opacity: 0.9;
 }
 .planning-ev-body {
-  flex: 1;
+  grid-area: body;
+  justify-self: stretch;
   min-width: 0;
+  overflow-wrap: break-word;
+}
+/* Catégorie écrite : étiquette blanche à texte ardoise, lisible quelle que soit
+   la couleur de la vignette (contraste 9:1, indépendant des couleurs de l'outil externe) */
+.planning-ev-categorie {
+  /* bloc ajusté au contenu (pas inline-block) : pas d'espace de ligne au-dessus,
+     le haut de l'étiquette est toujours aligné sur le haut de la date */
+  display: block;
+  width: fit-content;
+  margin: 0 0 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--color-blanc);
+  color: var(--color-ardoise);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  hyphens: manual;
 }
 .planning-ev-titre {
-  font-size: 15px;
+  font-size: 0.8125rem;
   font-weight: 700;
-  margin-bottom: 4px;
-  color: #fff;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  text-transform: uppercase;
+  hyphens: auto;
+  margin-bottom: 0.375rem;
+  color: var(--color-blanc);
 }
 .planning-ev-desc {
-  font-size: 12px;
-  opacity: 0.85;
-  margin-bottom: 4px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  margin-bottom: 0.375rem;
 }
 .planning-ev-time {
-  font-size: 12px;
-  font-weight: 600;
-  opacity: 0.9;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 .planning-ev-img {
-  width: 60px;
-  height: 60px;
+  grid-area: img;
+  width: 3rem;
+  height: 3rem;
   object-fit: cover;
   border-radius: 10px;
   flex-shrink: 0;
+}
+
+/* Desktop : semaines alignées en rangées d'une colonne à l'autre (subgrid).
+   Le HTML reste par jour (ordre de lecture conservé) ; en mobile, colonnes empilées. */
+@media (min-width: 769px) {
+  .planning-cols {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: 1px;
+    row-gap: 0;
+  }
+  .planning-cols--4 { grid-template-rows: auto repeat(4, auto); }
+  .planning-cols--5 { grid-template-rows: auto repeat(5, auto); }
+  .planning-cols--6 { grid-template-rows: auto repeat(6, auto); }
+  .planning-col-site {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+  .planning-col-body {
+    display: grid;
+    grid-row: 2 / -1;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding: 0;
+  }
+  /* Une semaine = une bande ; trait fin entre les semaines, aligné d'une colonne à l'autre */
+  .planning-week-row { padding: 0.75rem 1rem; }
+  .planning-week-row + .planning-week-row { border-top: 1px solid var(--border); }
 }
 
 .planning-loading {
@@ -930,7 +1311,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   color: var(--text-muted);
   padding: 60px;
   font-style: italic;
-  font-size: 16px;
+  font-size:1rem;
 }
 
 /* =========================================================
@@ -938,20 +1319,19 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 ========================================================= */
 
 @media(max-width:1100px) {
-  h1 { font-size:58px; }
-  h2 { font-size:40px; }
-  .cards, .portfolio-grid { grid-template-columns:repeat(2,1fr); }
-  .présentation-container { flex-direction:column; text-align:center; }
+  h1 { font-size:3.625rem; }
+  h2 { font-size:2.5rem; }
+  .cards { grid-template-columns:repeat(2,1fr); }
   .text p { margin:auto; }
 }
 
 @media(max-width:1000px) { .services-grid { grid-template-columns:repeat(2,1fr); } }
 
-@media(max-width:900px) {
-  .adhesion-grid { grid-template-columns:1fr; }
+/* Menu burger dès 1100 px : en dessous, le menu complet ne tient plus sur une ligne */
+@media(max-width:1100px) {
   .hamburger { display:flex; }
   .navbar-container { height:70px; padding:0; flex-wrap:nowrap; position:relative; }
-  #desktop-theme-toggle { display:none; }
+  #desktop-theme-toggle, .navbar-right { display:none; } /* .navbar-right ne contient que la bascule desktop */
 
   .nav-links {
     display:none; position:absolute; top:70px; left:0; right:0;
@@ -965,11 +1345,10 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
   .nav-links.open { display:flex; }
   .nav-links a {
     padding:14px 24px; width:100%; text-align:left; border-radius:0;
-    font-size:17px; border-bottom:1px solid var(--border-2);
+    font-size:1.0625rem; border-bottom:1px solid var(--border-2);
   }
   .nav-links a:last-child { border-bottom:none; }
   .nav-links.open .nav-theme-row { display:flex; }
-  .footer-container { grid-template-columns:1fr; text-align:center; }
 }
 
 @keyframes menuSlide {
@@ -978,35 +1357,91 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-color); ou
 }
 
 @media(max-width:700px) {
-  section { padding:80px 0; }
-  h1 { font-size:42px; }
-  h2 { font-size:34px; }
-  .présentation h2 { font-size:56px; }
-  .cards, .portfolio-grid { grid-template-columns:1fr; }
+  h1 { font-size:2.625rem; }
+  h2 { font-size:2.125rem; }
+  .cards { grid-template-columns:1fr; }
   .blog-post { flex-direction:column; text-align:center; }
-  .projets-track img { width:300px; height:200px; }
   .horaires { width:100%; }
-  .tarifs h1 { font-size:52px; }
 }
 
-@media(max-width:600px) { .services-grid { grid-template-columns:1fr; } }
-
-@media(max-width:580px) {
-  .service-row { flex-direction:column; align-items:flex-start; gap:16px; }
-  .service-prices { width:100%; justify-content:stretch; }
-  .price-pill { flex:1; }
+@media(max-width:600px) {
+  .services-grid { grid-template-columns:1fr; gap:1rem; }
+  /* Carte compacte : petite icône à gauche du titre, texte dessous */
+  .service-card {
+    display:grid; grid-template-columns:auto 1fr; align-items:center;
+    column-gap:1rem; padding:1.25rem; border-radius:1.25rem;
+  }
+  .service-icone { width:3.5rem; height:3.5rem; margin:0; }
+  .service-icone-svg { width:2.25rem; height:2.25rem; }
+  .service-card h3 { margin:0; padding:0; }
+  .service-card p { grid-column:1 / -1; padding:0; margin-top:0.75rem; }
 }
+
 
 @media (max-width: 768px) {
   .semaine-section-block h2,
-  .planning-mensuel-section h2 { font-size: 30px; }
+  .planning-mensuel-section h2 { font-size:1.875rem; }
 
-  .semaine-event-card {
-    min-width: 100%;
-    max-width: 100%;
-  }
+  .semaine-liste > li { width: 100%; max-width: none; }
 
   .planning-cols { flex-direction: column; }
-  .planning-card-header { padding: 20px; flex-wrap: wrap; }
-  .planning-card-mois { font-size: 24px; }
+  .planning-card-header { padding: 20px; }
+  .planning-card-mois { font-size:1.5rem; }
 }
+
+/* ── Page actualités : en-tête de carte du planning ── */
+.planning-card-au {
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  color: rgba(255,255,255,.75);
+}
+.planning-card-devise {
+  margin-left: auto; text-align: right; line-height: 1.2;
+  font-family: var(--font-titres); font-weight: var(--graisse-titres, 700);
+  font-size: 1.375rem; color: var(--color-blanc);
+}
+@media (max-width: 768px) {
+  .planning-card-logo { height: 1.5rem; }
+  .planning-card-devise { flex-basis: 100%; margin-left: 0; text-align: left; font-size: 1.125rem; }
+}
+.planning-mensuel-section h1 { margin-bottom: 1rem; }
+
+/* ── Légende des catégories, sous l'en-tête de l'agenda ── */
+.planning-legende {
+  list-style: none; margin: 0; padding: 0.75rem 1.5rem;
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
+  background: var(--bg-alt); border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+/* Pastille de couleur (couleurs de l'agenda) + libellé dans la couleur du texte du thème */
+.pastille {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.875rem; font-weight: 700; line-height: 1.2; color: var(--heading);
+}
+.pastille-couleur {
+  flex-shrink: 0; width: 1rem; height: 1rem; border-radius: 50%;
+  border: 1px solid var(--heading); /* contour visible même si la couleur est proche du fond */
+}
+
+/* ── Bon à savoir (sous l'agenda) ── */
+.bon-a-savoir { padding: 0 var(--gouttiere) 3rem; background: var(--bg); }
+.bon-a-savoir .bloc-texte { max-width: var(--largeur-lecture); margin-inline: auto; }
+.bon-a-savoir .bloc-texte li { font-size: 1rem; }
+
+/* ---------- Pages de texte (mentions légales…) ---------- */
+.page-texte { padding-block:var(--espace-section); background:var(--bg); }
+.page-texte__inner {
+  width:min(100% - 2 * var(--gouttiere), var(--largeur-lecture)); margin-inline:auto;
+  display:grid; gap:clamp(1.5rem, 4vw, 2.5rem);
+}
+.page-texte h1 { font-size:clamp(2rem, 6vw, 3.25rem); line-height:1.1; margin:0; text-wrap:balance; }
+.bloc-texte {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:1.25rem;
+  padding:clamp(1.25rem, 4vw, 2rem); line-height:1.6;
+}
+.bloc-texte h2 { font-size:1.5rem; margin:0 0 0.75rem; }
+.bloc-texte h3 { font-size:1.1rem; margin:1.5rem 0 0.5rem; }
+.bloc-texte ul { margin:0.75rem 0; padding-left:1.25rem; }
+.bloc-texte li { font-size:1.125rem; color:var(--text-3); }
+.bloc-texte li + li { margin-top:0.35rem; }
+.bloc-texte > :last-child { margin-bottom:0; }
+.bloc-texte a { color:var(--link); }
