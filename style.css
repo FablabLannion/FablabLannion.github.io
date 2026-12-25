@@ -272,10 +272,13 @@ section { padding-block:var(--espace-section); }
 
 /* Lien vers un site externe (nouvel onglet) : icône décorative, non lue.
    Boîte inline vide (pas inline-block) : aucune opportunité de coupure
-   avant l'icône, qui reste collée au dernier mot. */
+   avant l'icône, qui reste collée au dernier mot.
+   Fond peint seulement sur le carré de l'icône, pas sur toute la hauteur de
+   la ligne : sinon WebKit (Safari, et tous les navigateurs sur iPhone) laisse
+   passer un trait au-dessus et au-dessous du masque. */
 .lien-externe::after {
   content:""; display:inline; padding-left:0.75em; margin-left:0.3em;
-  background:currentColor;
+  background:linear-gradient(currentColor, currentColor) center / 0.75em 0.75em no-repeat;
   -webkit-mask:url("image/icone-externe.svg") center / contain no-repeat;
   mask:url("image/icone-externe.svg") center / contain no-repeat;
 }
@@ -822,10 +825,11 @@ section.section-fond--accent   { background:var(--bg-section-accent); color:var(
 .footer-liste li + li { margin-top:0.5rem; }
 
 /* Logo du réseau devant le lien (décoratif : le nom est écrit en clair).
-   Boîte inline vide : couleur du lien, pas de coupure entre logo et texte. */
+   Boîte inline vide : couleur du lien, pas de coupure entre logo et texte.
+   Fond limité au carré du logo : voir .lien-externe::after (bug WebKit). */
 .lien-reseau::before {
   content:""; display:inline; padding-left:1em; margin-right:0.45em;
-  background:currentColor;
+  background:linear-gradient(currentColor, currentColor) center / 1em 1em no-repeat;
   -webkit-mask:var(--icone-reseau) center / contain no-repeat;
   mask:var(--icone-reseau) center / contain no-repeat;
 }
