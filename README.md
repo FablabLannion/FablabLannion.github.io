@@ -41,16 +41,6 @@ Puis, sur GitHub, dans votre fork : **Settings → General → Default branch �
 
 Elles portent sur l'ancien site et ne peuvent pas être fusionnées dans le nouveau : les deux sites n'ont ni les mêmes fichiers ni la même technique. Repartez de `main` (`git switch -c ma-modif origin/main`) et reportez-y le contenu à la main.
 
-## Tester le site en local
-
-À la racine du dépôt :
-
-```bash
-python3 -m http.server
-```
-
-Puis ouvrir **http://localhost:8000**. Ouvrir directement le fichier HTML (`file://`) ne suffit pas : le planning ne se charge pas.
-
 ## Les deux branches
 
 | Branche | Contenu | Publiée ? |
@@ -63,6 +53,23 @@ Pourquoi garder `master` :
 - les anciennes adresses `/oorobot/`, `/trender/` et `/trender_fr/` redirigent vers leurs pages de documentation sur `master`.
 
 **Ne pas supprimer `master`.**
+
+## Les règles du site : AGENTS.md
+
+**Lire [AGENTS.md](AGENTS.md) avant toute modification.** Il réunit, pour les bénévoles comme pour les assistants IA :
+- les **règles** à respecter à chaque modification : charte graphique, accessibilité, images, footer recopié dans chaque page… ;
+- les **procédures** pour les tâches courantes : tarifs, planning du mois, horaires, coordonnées, photos, partenaires… ;
+- les **décisions** déjà prises et leurs raisons, à lire avant de les remettre en cause.
+
+## Tester le site en local
+
+À la racine du dépôt :
+
+```bash
+python3 -m http.server
+```
+
+Puis ouvrir **http://localhost:8000**. Ouvrir directement le fichier HTML (`file://`) ne suffit pas : le planning ne se charge pas.
 
 ## Contribuer
 
@@ -81,13 +88,6 @@ Pour faire relire une modification par quelqu'un qui n'a pas le site en local, v
 3. Chaque push sur la branche `main` de votre fork publie le site sur `https://<votre-compte>.github.io/FablabLannion.github.io/`.
 
 Rien d'autre à configurer : les liens du site sont relatifs, il fonctionne aussi dans ce sous-dossier. Seule la page 404 ne s'y affiche pas correctement, ce qui est normal (voir AGENTS.md).
-
-## Les règles du site : AGENTS.md
-
-**Lire [AGENTS.md](AGENTS.md) avant toute modification.** Il réunit, pour les bénévoles comme pour les assistants IA :
-- les **règles** à respecter à chaque modification : charte graphique, accessibilité, images, footer recopié dans chaque page… ;
-- les **procédures** pour les tâches courantes : tarifs, planning du mois, horaires, coordonnées, photos, partenaires… ;
-- les **décisions** déjà prises et leurs raisons, à lire avant de les remettre en cause.
 
 ## Licences
 
